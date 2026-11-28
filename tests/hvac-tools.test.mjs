@@ -19,6 +19,12 @@ test("empty and nonfinite readings do not become zero", () => {
   assert.equal(readMeasurement("-12.5"), -12.5);
 });
 
+test("measurements reject nondecimal prefixes and preserve scientific notation", () => {
+  for (const input of ["0x10", "0b100", "0o10"]) assert.equal(readMeasurement(input), null, input);
+  assert.equal(readMeasurement(" -2.5e-3 "), -0.0025);
+  assert.equal(readMeasurement("+.5"), 0.5);
+});
+
 test("cooling drop and heating rise use the correct measurement direction", () => {
   assert.equal(temperatureDifference("split", 75, 55, "F"), 20);
   assert.equal(temperatureDifference("split", 70, 115, "F", "heating"), 45);
