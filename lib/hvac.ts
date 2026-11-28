@@ -6,7 +6,7 @@ export type CapacityUnit = "btu" | "tons" | "kw";
 const KW_PER_BTU_H = 0.0002930710701722222;
 
 export function readMeasurement(value: string): number | null {
-  if (!value.trim()) return null;
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) return null;
   const number = Number(value);
   return Number.isFinite(number) ? number : null;
 }
