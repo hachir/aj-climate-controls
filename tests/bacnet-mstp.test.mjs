@@ -82,23 +82,31 @@ test("address planner ignores blank rows and reports missing fields without trea
 });
 
 test("MS/TP diagnosis prioritizes duplicate MAC and baud mismatch", () => {
-  const duplicate = diagnoseMstp({ symptom: "intermittent", idleBiasVoltage: "0.4", terminationCount: "2", baudMatches: "yes", duplicateMac: "yes" });
+  const duplicate = diagnoseMstp({ symptom: "intermittent", idleBiasVoltage: "0.4", terminationCount: "1", baudMatches: "yes", duplicateMac: "yes" });
   assert.equal(duplicate.status, "Duplicate MAC likely");
   assert.equal(duplicate.severity, "Critical");
   assert.ok(duplicate.checks.some((check) => check.includes("readdress")));
+  assert.ok(duplicate.checks.some((check) => check.includes("Correct termination count")));
 
-  const baud = diagnoseMstp({ symptom: "one-offline", idleBiasVoltage: "0.6", terminationCount: "2", baudMatches: "no", duplicateMac: "no" });
+  const baud = diagnoseMstp({ symptom: "one-offline", idleBiasVoltage: "0.6", terminationCount: "0", baudMatches: "no", duplicateMac: "no" });
   assert.equal(baud.status, "Baud mismatch likely");
+  assert.equal(baud.severity, "Critical");
   assert.ok(baud.checks.some((check) => check.includes("same baud rate")));
 });
 
 test("MS/TP diagnosis flags weak bias and termination problems", () => {
   const result = diagnoseMstp({ symptom: "all-offline", idleBiasVoltage: "0.05", terminationCount: "1", baudMatches: "unknown", duplicateMac: "unknown" });
-  assert.equal(result.status, "Termination issue likely");
+  assert.equal(result.status, "No idle bias observed");
   assert.equal(result.severity, "Critical");
   assert.match(result.readingNote, /very low differential/);
   assert.ok(result.checks.some((check) => check.includes("Correct termination count")));
   assert.ok(result.checks.some((check) => check.includes("Measure the data pair")));
+});
+
+test("MS/TP diagnosis headlines known termination issues when no critical fault is identified", () => {
+  const result = diagnoseMstp({ symptom: "intermittent", idleBiasVoltage: "0.4", terminationCount: "1", baudMatches: "yes", duplicateMac: "no" });
+  assert.equal(result.status, "Termination issue likely");
+  assert.equal(result.severity, "Warning");
 });
 
 test("MS/TP diagnosis handles invalid and missing voltage readings", () => {

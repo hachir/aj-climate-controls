@@ -77,8 +77,10 @@ export function diagnoseMstp(input: MstpDiagnosisInput): MstpDiagnosis {
     if (input.terminationCount === "unknown") {
       checks.push("Find both physical ends of the MS/TP trunk and verify where termination is enabled.");
     } else {
-      status = "Termination issue likely";
-      summary = "MS/TP trunks normally need termination only at the two physical ends.";
+      if (severity !== "Critical") {
+        status = "Termination issue likely";
+        summary = "MS/TP trunks normally need termination only at the two physical ends.";
+      }
       checks.push(`Correct termination count from ${input.terminationCount} to 2 end-of-line terminations.`);
     }
   }
