@@ -905,6 +905,15 @@ export default function Home() {
                       </SelectContent>
                     </Select>
                   </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={!hideCompletedOrders && workOrderPriorityFilter === "All"}
+                    onClick={() => {
+                      setHideCompletedOrders(false);
+                      setWorkOrderPriorityFilter("All");
+                    }}
+                  >Clear work order filters</Button>
                   <span role="status" aria-live="polite">{visibleWorkOrders.length} of {data.workOrders.length} orders</span>
                 </div>
               )}
