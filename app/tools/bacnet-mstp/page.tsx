@@ -95,7 +95,7 @@ export default function BacnetMstpPage() {
                 </select>
               </div>
               <div className="hvac-actions">
-                <Button type="button" variant="outline" onClick={() => { setIdleBiasVoltage("0.05"); setTerminationCount("1"); setBaudMatches("unknown"); setDuplicateMac("unknown"); }}>Weak trunk example</Button>
+                <Button type="button" variant="outline" onClick={() => { setSymptom("all-offline"); setIdleBiasVoltage("0.05"); setTerminationCount("1"); setBaudMatches("unknown"); setDuplicateMac("unknown"); }}>Weak trunk example</Button>
                 <Button type="button" variant="ghost" onClick={() => { setSymptom("all-offline"); setIdleBiasVoltage(""); setTerminationCount("unknown"); setBaudMatches("unknown"); setDuplicateMac("unknown"); }}>Reset</Button>
               </div>
             </div>
