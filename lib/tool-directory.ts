@@ -86,6 +86,7 @@ export function toolSearchWords(value: string): string[] {
     .replace(/(\d)(vdc|v|ma)\b/g, "$1 $2")
     .replace(/\bv(?:dc)?\b/g, "vdc")
     .replace(/(\d)\s+to\s+(?=\d)/g, "$1 ")
+    .replace(/(?<![\p{L}\p{N}])[δ∆]\s*t(?![\p{L}\p{N}])/gu, "delta t")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(/\s+/).filter(Boolean);
 }
 
