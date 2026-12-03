@@ -406,6 +406,8 @@ export default function Home() {
       if (equipmentSort === "name") equipment.sort((a, b) => a.name.localeCompare(b.name));
       if (equipmentSort === "runtime") equipment.sort((a, b) => b.runtimeHours - a.runtimeHours);
       if (equipmentSort === "health") equipment.sort((a, b) => a.healthScore - b.healthScore);
+      if (equipmentSort === "service") equipment.sort((a, b) =>
+        (a.lastService || "9999-12-31").localeCompare(b.lastService || "9999-12-31"));
       return equipment;
     },
     [data, equipmentQuery, equipmentStatusFilter, equipmentSort],
@@ -809,6 +811,7 @@ export default function Home() {
                         <SelectItem value="name">Name (A–Z)</SelectItem>
                         <SelectItem value="runtime">Runtime (highest first)</SelectItem>
                         <SelectItem value="health">Health (lowest first)</SelectItem>
+                        <SelectItem value="service">Service (oldest first)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
