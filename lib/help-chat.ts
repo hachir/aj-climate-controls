@@ -90,9 +90,9 @@ export function getHelpReply(message: string): HelpReply {
       links: [{ label: "Open the service calendar", href: "/#schedule" }],
     };
   }
-  if (/\b(equipment status|search equipment|find equipment|assets?|asset registry)\b/.test(query)) {
+  if (/\b(equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
     return {
-      text: "In Equipment status, search by name, type, or location. Use Filter by status to narrow the list or Sort equipment to change its order. Reset equipment view clears the search and status filter and restores the default order. Changing a status updates the dashboard record; it does not operate the physical equipment.",
+      text: "In Equipment status, search by name, type, or location. Use Filter by status to narrow the list. To see the oldest service dates first, choose Service (oldest first) under Sort equipment. Equipment with no service date appear last. Reset equipment view clears the search and status filter and restores the default order. Changing a status updates the dashboard record; it does not operate the physical equipment.",
       links: [{ label: "Find equipment", href: "/#equipment" }],
     };
   }
