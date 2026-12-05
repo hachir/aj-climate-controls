@@ -48,7 +48,11 @@ export default function SignalConverterPage() {
             <div>
               <div className="hvac-field">
                 <label htmlFor="signal-range">Signal range</label>
-                <select id="signal-range" value={range} onChange={(event) => setRange(event.target.value as SignalRangeKey)}>
+                <select id="signal-range" value={range} onChange={(event) => {
+                  const next = event.target.value as SignalRangeKey;
+                  if (signalRanges[next].unit !== signalRanges[range].unit) setReading("");
+                  setRange(next);
+                }}>
                   {rangeOptions.map(([key, option]) => <option key={key} value={key}>{option.label}</option>)}
                 </select>
                 <small>{signalRanges[range].hint}</small>
@@ -63,7 +67,7 @@ export default function SignalConverterPage() {
                   aria-describedby={invalid ? "signal-hint signal-error" : "signal-hint"} />
                 {invalid && <small id="signal-error">Enter a finite decimal number, such as 5, 12 or 7.5.</small>}
               </div>
-              <p id="signal-hint" className="voltage-hint">Out-of-range readings are accepted so the tool can flag wiring or configuration problems.</p>
+              <p id="signal-hint" className="voltage-hint">Switching between voltage and current clears the reading. Out-of-range readings are accepted so the tool can flag wiring or configuration problems.</p>
               <div className="hvac-actions" aria-label="Example signal readings">
                 {examples.map((value) => <Button key={value} type="button" variant="outline"
                   onClick={() => setReading(String(formatNumber(value)))}>{formatNumber(value)} {signalRanges[range].unit}</Button>)}
