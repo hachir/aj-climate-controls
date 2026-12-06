@@ -26,7 +26,7 @@ export const toolDirectory: ToolDirectoryEntry[] = [
     "icon": "Cable",
     "title": "BACnet MS/TP Checkout Tool",
     "description": "Check offline devices, baud and termination issues; plan addresses, find duplicate entries and copy an address plan report.",
-    "keywords": "network communications mstp offline address planner device instance mac field report"
+    "keywords": "network communications mstp RS-485 offline address planner device instance mac field report"
   },
   {
     "href": "/tools/vfd-checkout",
@@ -86,6 +86,7 @@ export function toolSearchWords(value: string): string[] {
     .replace(/(\d)(vdc|v|ma)\b/g, "$1 $2")
     .replace(/\bv(?:dc)?\b/g, "vdc")
     .replace(/(\d)\s+to\s+(?=\d)/g, "$1 ")
+    .replace(/\brs[\s\p{Pd}\u2212]*485\b/gu, "rs485")
     .replace(/(?<![\p{L}\p{N}])[δ∆]\s*t(?![\p{L}\p{N}])/gu, "delta t")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(/\s+/).filter(Boolean);
 }
