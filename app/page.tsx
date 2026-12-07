@@ -251,6 +251,7 @@ export default function Home() {
   const [appointmentDate, setAppointmentDate] = useState("");
   const [appointmentTimeError, setAppointmentTimeError] = useState("");
   const [selectedDate, setSelectedDate] = useState<Date>();
+  const [hideCancelledVisits, setHideCancelledVisits] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState<Date>();
 
   const fetchDashboard = useCallback(async () => {
@@ -424,9 +425,10 @@ export default function Home() {
     if (!data || !selectedDate) return [];
     const selectedKey = dateKey(selectedDate);
     return data.appointments
-      .filter((appointment) => appointment.serviceDate === selectedKey)
+      .filter((appointment) => appointment.serviceDate === selectedKey &&
+        (!hideCancelledVisits || appointment.status !== "Cancelled"))
       .sort((a, b) => a.startTime.localeCompare(b.startTime));
-  }, [data, selectedDate]);
+  }, [data, selectedDate, hideCancelledVisits]);
 
   return (
     <>
@@ -718,8 +720,13 @@ export default function Home() {
                       <span>Selected date</span>
                       <h3>{selectedDate?.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h3>
                     </div>
-                    <strong>{selectedAppointments.length} visits</strong>
+                    <strong role="status" aria-live="polite">{selectedAppointments.length} visits{hideCancelledVisits ? " shown" : ""}</strong>
                   </div>
+                  <label className="flex cursor-pointer items-center gap-2 px-5 py-3 text-sm" htmlFor="hide-cancelled-visits">
+                    <Checkbox id="hide-cancelled-visits" checked={hideCancelledVisits}
+                      onCheckedChange={(checked) => setHideCancelledVisits(checked === true)} />
+                    Hide cancelled visits
+                  </label>
                   <div className="appointment-list">
                     {selectedAppointments.length ? selectedAppointments.map((appointment) => (
                       <article className="appointment-item" key={appointment.id}>
@@ -759,8 +766,8 @@ export default function Home() {
                       <Empty className="agenda-empty">
                         <EmptyHeader>
                           <EmptyMedia variant="icon"><CalendarDays /></EmptyMedia>
-                          <EmptyTitle>No visits scheduled</EmptyTitle>
-                          <EmptyDescription>Select another date or schedule a service visit.</EmptyDescription>
+                          <EmptyTitle>{hideCancelledVisits ? "No matching visits" : "No visits scheduled"}</EmptyTitle>
+                          <EmptyDescription>{hideCancelledVisits ? "Show cancelled visits, select another date, or schedule a service visit." : "Select another date or schedule a service visit."}</EmptyDescription>
                         </EmptyHeader>
                         <Button variant="outline" size="sm" onClick={() => openAppointmentDialog()}><Plus /> Schedule visit</Button>
                       </Empty>
