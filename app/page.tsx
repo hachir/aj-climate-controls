@@ -793,9 +793,17 @@ export default function Home() {
                       type="search"
                       value={equipmentQuery}
                       onChange={(event) => setEquipmentQuery(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+                          event.preventDefault();
+                          setEquipmentQuery("");
+                        }
+                      }}
+                      aria-describedby="equipment-search-hint"
                       placeholder="Name, type, or location"
                       autoComplete="off"
                     />
+                    <span id="equipment-search-hint" className="text-sm text-muted-foreground">Press Escape to clear your search.</span>
                   </label>
                   <div className="flex flex-col gap-2 text-sm">
                     <span id="equipment-status-filter-label">Filter by status</span>
