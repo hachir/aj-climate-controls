@@ -84,6 +84,12 @@ export function getHelpReply(message: string): HelpReply {
       links: [{ label: "Go to work orders", href: "/#work-orders" }],
     };
   }
+  if (/\bcancell?ed (?:service )?(?:visits?|appointments?)\b/.test(query)) {
+    return {
+      text: "In the Appointment calendar, select a date and check Hide cancelled visits to show only visits that are not cancelled. Uncheck it to show cancelled visits again. This filter does not delete or change any visits.",
+      links: [{ label: "Open the service calendar", href: "/#schedule" }],
+    };
+  }
   if (/\b(schedule|scheduling|appointment|appointments|calendar|service visit)\b/.test(query)) {
     return {
       text: "Open the Appointment calendar and select Schedule visit. Choose the equipment, date, start and end times, then save the visit. The end time must be later than the start time on the same day. Creating a calendar record does not send a booking request to a technician.",
