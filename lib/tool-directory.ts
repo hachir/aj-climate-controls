@@ -33,7 +33,7 @@ export const toolDirectory: ToolDirectoryEntry[] = [
     "icon": "Settings2",
     "title": "VFD Checkout Tool",
     "description": "Trace Auto/Remote mode, run command, safety permissives, faults and 0-10 VDC reference, then copy a field checkout report.",
-    "keywords": "drive motor speed frequency field report"
+    "keywords": "variable frequency drive motor speed field report"
   },
   {
     "href": "/tools/rtu-ahu-checkout",
