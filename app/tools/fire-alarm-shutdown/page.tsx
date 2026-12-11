@@ -41,15 +41,23 @@ export default function FireAlarmShutdownPage() {
   const [details, setDetails] = useState({ site: "", equipment: "", technician: "", testDate: "", inputNumber: "", notes: "", example: false });
   const [copyStatus, setCopyStatus] = useState("");
   const reportRef = useRef<HTMLTextAreaElement>(null);
+  const copyAttempt = useRef(0);
   const input = { contactAction, normalInputState, alarmInputState, shutdownObserved, allDrivesMatched, programmedInput, driveMode };
   const result = diagnoseFireAlarmShutdown(input);
   const report = buildFireAlarmReport(input, details);
 
+  function clearCopyStatus() {
+    copyAttempt.current++;
+    setCopyStatus("");
+  }
+
   async function copyReport() {
+    const attempt = ++copyAttempt.current;
     try {
       await navigator.clipboard.writeText(report);
-      setCopyStatus("Report copied. Paste it into your field notes or email.");
+      if (attempt === copyAttempt.current) setCopyStatus("Report copied. Paste it into your field notes or email.");
     } catch {
+      if (attempt !== copyAttempt.current) return;
       reportRef.current?.focus();
       reportRef.current?.select();
       setCopyStatus("Automatic copy is unavailable. The report is selected; copy it manually.");
@@ -73,7 +81,7 @@ export default function FireAlarmShutdownPage() {
           <h1>Fire Alarm Shutdown Checkout Tool</h1>
           <p>Verify dry contact action, VFD input state, shutdown response and matching behavior across all drives.</p>
         </div></div>
-        <section className="voltage-workspace hvac-tool-panels" aria-label="Fire alarm shutdown checkout">
+        <section className="voltage-workspace hvac-tool-panels" aria-label="Fire alarm shutdown checkout" onChange={clearCopyStatus}>
           <div className="hvac-tool-heading"><h2><Siren aria-hidden="true" className="voltage-icon" /> Shutdown test</h2>
             <p>Use this during setup or a witnessed alarm test to separate wiring from programming.</p>
           </div>
@@ -122,8 +130,8 @@ export default function FireAlarmShutdownPage() {
                 </select>
               </div>
               <div className="hvac-actions">
-                <Button type="button" variant="outline" onClick={() => { setDetails((current) => ({ ...current, example: true })); setCopyStatus(""); setContactAction("opens-on-alarm"); setNormalInputState("on"); setAlarmInputState("off"); setProgrammedInput("yes"); setShutdownObserved("yes"); setAllDrivesMatched("yes"); setDriveMode("auto"); }}>Verified test example</Button>
-                <Button type="button" variant="ghost" onClick={() => { setDetails({ site: "", equipment: "", technician: "", testDate: "", inputNumber: "", notes: "", example: false }); setCopyStatus(""); setContactAction("unknown"); setNormalInputState("unknown"); setAlarmInputState("unknown"); setProgrammedInput("unknown"); setShutdownObserved("unknown"); setAllDrivesMatched("unknown"); setDriveMode("unknown"); }}>Reset</Button>
+                <Button type="button" variant="outline" onClick={() => { setDetails((current) => ({ ...current, example: true })); clearCopyStatus(); setContactAction("opens-on-alarm"); setNormalInputState("on"); setAlarmInputState("off"); setProgrammedInput("yes"); setShutdownObserved("yes"); setAllDrivesMatched("yes"); setDriveMode("auto"); }}>Verified test example</Button>
+                <Button type="button" variant="ghost" onClick={() => { setDetails({ site: "", equipment: "", technician: "", testDate: "", inputNumber: "", notes: "", example: false }); clearCopyStatus(); setContactAction("unknown"); setNormalInputState("unknown"); setAlarmInputState("unknown"); setProgrammedInput("unknown"); setShutdownObserved("unknown"); setAllDrivesMatched("unknown"); setDriveMode("unknown"); }}>Reset</Button>
               </div>
             </div>
             <div className="hvac-result" role="status" aria-live="polite" aria-atomic="true"
@@ -137,7 +145,7 @@ export default function FireAlarmShutdownPage() {
               </div>
             </div>
           </div>
-          <section className="hvac-guidance" aria-labelledby="field-report-heading" onChange={() => setCopyStatus("")}>
+          <section className="hvac-guidance" aria-labelledby="field-report-heading">
             <h2 id="field-report-heading">Field checkout report</h2>
             <p>Add the job details, then copy the report into your closeout notes. Details stay on this page until reset or reload.</p>
             {details.example && <p role="status">Example data is active. Reset before recording an actual field test.</p>}
