@@ -12,7 +12,7 @@ export const categories: Category[] = [
       ["plumbing-check", "Mechanical room inspection", true],
       ["piping", "Copper and PVC piping", true],
       ["backflow", "Backflow prevention assembly", true],
-      ["manifold", "Hydronic distribution manifold"],
+      ["manifold", "Hydronic distribution manifold", true],
       ["plumbing-service", "Valve and piping service", true],
     ],
   },
