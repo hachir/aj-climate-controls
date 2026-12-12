@@ -4,7 +4,7 @@ import { ToolDirectory } from "@/components/tool-directory";
 import { HvacTools } from "@/components/hvac-tools";
 
 export const metadata = {
-  title: "HVAC Tools | AJ Climate Controls",
+  title: "HVAC Tools | AJ EME",
   description: "Field calculators and checkout tools for boiler flow and ignition, hydronic terminals, fire alarm shutdown, RTU/AHU, VFD, BACnet MS/TP and control signals.",
 };
 
@@ -13,9 +13,9 @@ export default function ToolsPage() {
     <main className="dashboard-app">
       <header className="main-navbar">
         <div className="navbar-inner hvac-navbar">
-          <Link className="dashboard-brand" href="/" aria-label="AJ Climate Controls dashboard">
+          <Link className="dashboard-brand" href="/" aria-label="AJ EME dashboard">
             <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-            <div><strong>AJ Climate</strong><small>Operations Dashboard</small></div>
+            <div><strong>AJ EME</strong><small>Operations Dashboard</small></div>
           </Link>
           <Link className="hvac-back-link" href="/"><ArrowLeft aria-hidden="true" /><span>Back to dashboard</span></Link>
         </div>

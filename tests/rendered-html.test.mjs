@@ -13,7 +13,7 @@ test("production Worker renders the dashboard and HVAC tools", async () => {
   });
   try {
     for (const [route, expected] of [
-      ["/", /AJ Climate/],
+      ["/", /AJ EME/],
       ["/tools", /href="\/tools\/voltage-troubleshooter"/],
       ["/tools/voltage-troubleshooter", /0–10 VDC Output Troubleshooting Tool/],
       ["/tools/signal-converter", /Control Signal Converter/],

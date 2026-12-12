@@ -111,7 +111,7 @@ export function buildFireAlarmReport(input: FireAlarmShutdownInput, details: Fir
   const answer = (value: FieldAnswer) => ({ yes: "Yes", no: "No", unknown: "Unknown" })[value];
   const state = (value: InputState) => ({ on: "ON", off: "OFF", unknown: "Unknown" })[value];
   return [
-    "AJ Climate Controls — Fire Alarm Shutdown Checkout",
+    "AJ EME — Fire Alarm Shutdown Checkout",
     details.example ? "EXAMPLE DATA — not a field test record" : "Field observations entered by technician",
     `Site: ${text(details.site)}`,
     `Equipment: ${text(details.equipment)}`,

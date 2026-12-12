@@ -63,7 +63,7 @@ export function HelpChat() {
             <MessageCircle aria-hidden="true" size={24} />
             <div>
               <DialogTitle className={styles.title}>Chat for Help</DialogTitle>
-              <span className={styles.subtitle}>AJ Climate Controls · Guided help</span>
+              <span className={styles.subtitle}>AJ EME · Guided help</span>
             </div>
           </div>
           <div className={styles.controls}>

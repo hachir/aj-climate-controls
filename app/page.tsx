@@ -402,9 +402,9 @@ export default function Home() {
         <a className="dashboard-skip-link" href="#dashboard-content">Skip to dashboard content</a>
         <header className="main-navbar">
           <div className="navbar-inner">
-            <a className="dashboard-brand" href="#overview" aria-label="AJ Climate Controls dashboard">
+            <a className="dashboard-brand" href="#overview" aria-label="AJ EME dashboard">
               <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-              <div><strong>AJ Climate</strong><small>Operations Dashboard</small></div>
+              <div><strong>AJ EME</strong><small>Operations Dashboard</small></div>
             </a>
 
             <nav className="desktop-navbar" aria-label="Dashboard navigation">
@@ -452,7 +452,7 @@ export default function Home() {
                     <SheetTitle>
                       <span className="mobile-menu-brand">
                         <img src="/logo-mark.svg" alt="" width="42" height="42" />
-                        <span>AJ Climate Controls</span>
+                        <span>AJ EME</span>
                       </span>
                     </SheetTitle>
                     <SheetDescription>HVAC operations navigation</SheetDescription>
@@ -800,12 +800,12 @@ export default function Home() {
               )}
             </section>
 
-            <footer className="company-footer" aria-label="AJ Climate Controls company information">
+            <footer className="company-footer" aria-label="AJ EME company information">
               <div className="footer-grid">
                 <div className="footer-brand-column">
                   <a className="dashboard-brand" href="#overview" aria-label="Back to dashboard overview">
                     <img className="brand-mark" src="/logo-mark.svg" alt="" width="50" height="50" />
-                    <div><strong>AJ Climate Controls</strong><small>Building Intelligence</small></div>
+                    <div><strong>AJ EME</strong><small>Building Intelligence</small></div>
                   </a>
                   <p>Professional HVAC controls, building automation, and equipment performance monitoring for commercial facilities.</p>
                   <span className="demo-label">Demo company information</span>
@@ -839,7 +839,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="footer-bottom">
-                <span>© {new Date().getFullYear()} AJ Climate Controls. All rights reserved.</span>
+                <span>© {new Date().getFullYear()} AJ EME. All rights reserved.</span>
                 <span><span className="live-dot" /> Operations database online</span>
               </div>
             </footer>
