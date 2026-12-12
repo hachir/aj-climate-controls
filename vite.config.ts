@@ -28,7 +28,10 @@ const isWorkersBuild = process.env.WORKERS_CI === "1";
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
 const localBindingConfig = {
-  ...(isWorkersBuild ? { name: CLOUDFLARE_WORKER_NAME } : {}),
+  // Keep the public workers.dev address on for every Workers Builds deploy.
+  ...(isWorkersBuild
+    ? { name: CLOUDFLARE_WORKER_NAME, workers_dev: true, preview_urls: false }
+    : {}),
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
