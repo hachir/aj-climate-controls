@@ -4,7 +4,28 @@ type Category = {
   images: [file: string, caption: string, fill?: boolean][];
 };
 
+// Ordered by company priority: plumbing, ductwork, then controls and equipment.
 export const categories: Category[] = [
+  {
+    title: "Plumbing", color: "#066450",
+    images: [
+      ["plumbing-check", "Mechanical room inspection", true],
+      ["piping", "Copper and PVC piping", true],
+      ["backflow", "Backflow prevention assembly", true],
+      ["manifold", "Hydronic distribution manifold"],
+      ["plumbing-service", "Valve and piping service", true],
+    ],
+  },
+  {
+    title: "HVAC Ductwork", color: "#334f62",
+    images: [
+      ["duct-install", "Commercial duct installation", true],
+      ["duct-round", "Exposed round ductwork", true],
+      ["duct-branches", "Rectangular and flexible branches", true],
+      ["duct-rectangular", "Sheet metal supply ducts", true],
+      ["duct-diffusers", "Ceiling diffusers and spiral ducts", true],
+    ],
+  },
   {
     title: "Controls", color: "#9e3027",
     images: [
@@ -18,17 +39,6 @@ export const categories: Category[] = [
     ],
   },
   {
-    title: "Rooftop Units", color: "#234775",
-    images: [
-      ["rooftop-city", "Packaged rooftop unit (RTU)", true],
-      ["rtu-cutaway", "Inside a rooftop unit"],
-      ["lennox", "Lennox rooftop unit", true],
-      ["rooftop-ducts", "Rooftop unit with duct connections", true],
-      ["york", "York rooftop unit", true],
-      ["rooftop-package", "Twin-fan rooftop unit", true],
-    ],
-  },
-  {
     title: "Belimo & Actuators", color: "#a74409",
     images: [
       ["damper", "Motorized air damper"],
@@ -37,34 +47,6 @@ export const categories: Category[] = [
       ["valve", "Three-way valve with actuator"],
       ["belimo-spring", "Belimo damper actuator"],
       ["wiring", "Actuator dimensions and wiring diagram"],
-    ],
-  },
-  {
-    title: "Plumbing", color: "#066450",
-    images: [
-      ["plumbing-check", "Mechanical room inspection", true],
-      ["piping", "Copper and PVC piping", true],
-      ["backflow", "Backflow prevention assembly", true],
-      ["manifold", "Hydronic distribution manifold"],
-      ["plumbing-service", "Valve and piping service", true],
-    ],
-  },
-  {
-    title: "Chillers", color: "#135a85",
-    images: [
-      ["trane", "Trane air-cooled chiller"],
-      ["chiller", "Outdoor chiller installation"],
-      ["chiller-range", "Air-cooled chiller designs"],
-    ],
-  },
-  {
-    title: "HVAC Ductwork", color: "#334f62",
-    images: [
-      ["duct-install", "Commercial duct installation", true],
-      ["duct-round", "Exposed round ductwork", true],
-      ["duct-branches", "Rectangular and flexible branches", true],
-      ["duct-rectangular", "Sheet metal supply ducts", true],
-      ["duct-diffusers", "Ceiling diffusers and spiral ducts"],
     ],
   },
   {
@@ -84,6 +66,25 @@ export const categories: Category[] = [
   {
     title: "Variable Frequency Drives", color: "#795213",
     images: [["delta", "Delta MS300 variable frequency drive"], ["drives", "VFDs for motor speed control"]],
+  },
+  {
+    title: "Rooftop Units", color: "#234775",
+    images: [
+      ["rooftop-city", "Packaged rooftop unit (RTU)", true],
+      ["rtu-cutaway", "Inside a rooftop unit"],
+      ["lennox", "Lennox rooftop unit", true],
+      ["rooftop-ducts", "Rooftop unit with duct connections", true],
+      ["york", "York rooftop unit", true],
+      ["rooftop-package", "Twin-fan rooftop unit", true],
+    ],
+  },
+  {
+    title: "Chillers", color: "#135a85",
+    images: [
+      ["trane", "Trane air-cooled chiller"],
+      ["chiller", "Outdoor chiller installation"],
+      ["chiller-range", "Air-cooled chiller designs"],
+    ],
   },
   {
     title: "HVAC Parts", color: "#27545a",

@@ -3,7 +3,7 @@
 
 export const company = {
   name: "AJ EME",
-  tagline: "HVAC controls & building automation",
+  tagline: "Plumbing, ductwork & controls",
   phone: "(801) 746-2828",
   phoneHref: "tel:+18017462828",
   address: "4608 S 3500 W, West Haven, UT 84401",
@@ -21,103 +21,67 @@ export const about = {
 
 export type Service = {
   id: string;
-  icon: "Cpu" | "Gauge" | "Network" | "SlidersHorizontal" | "Factory" | "Search";
   title: string;
+  image: string;
+  imageAlt: string;
   summary: string;
   work: string[];
 };
 
+// Ordered by company priority: plumbing first, then ductwork, then controls.
 export const services: Service[] = [
   {
-    id: "ddc",
-    icon: "Cpu",
-    title: "Building automation & DDC",
+    id: "plumbing",
+    title: "Plumbing",
+    image: "piping",
+    imageAlt: "Copper and PVC piping on a mechanical room wall",
     summary:
-      "Controller installation, programming and point-to-point checkout for air handlers, rooftop units, VAV boxes and central plants.",
+      "Commercial plumbing and mechanical piping for new construction, remodels and service work.",
     work: [
-      "Schneider Electric SmartX and Prolon controllers",
-      "Sequence of operation testing",
-      "Sensor, relay and power supply replacement",
+      "Copper and PVC piping",
+      "Backflow prevention assemblies",
+      "Hydronic piping and manifolds",
+      "Valve and piping repair",
     ],
   },
   {
-    id: "vfd",
-    icon: "Gauge",
-    title: "VFD startup & commissioning",
+    id: "ductwork",
+    title: "Ductwork",
+    image: "duct-rectangular",
+    imageAlt: "Sheet metal supply ducts hung from a warehouse ceiling",
     summary:
-      "Drive setup, motor data, BAS start/stop and speed reference, with safeties and fire shutdown checked before handover.",
+      "Sheet metal ductwork installed and modified for supply, return and exhaust systems.",
     work: [
-      "Mitsubishi FR-series and Delta drives",
-      "Hand/Off/Auto and remote run checks",
-      "0–10 VDC and 4–20 mA speed reference",
+      "Rectangular and spiral duct",
+      "Flex branches, diffusers and grilles",
+      "Duct changes for remodels and retrofits",
     ],
   },
   {
-    id: "bacnet",
-    icon: "Network",
-    title: "BACnet integration",
+    id: "controls",
+    title: "Controls & building automation",
+    image: "prolon",
+    imageAlt: "Building automation controllers wired on a control panel backplate",
     summary:
-      "MS/TP trunks and BACnet/IP devices brought online, addressed and documented so the front end sees every point.",
+      "DDC controls, VFDs and BACnet networks installed, programmed and commissioned, and traced down when something stops working.",
     work: [
-      "MAC address and device instance planning",
-      "Baud rate, termination and biasing checks",
-      "Third-party equipment on the network",
-    ],
-  },
-  {
-    id: "actuators",
-    icon: "SlidersHorizontal",
-    title: "Actuators, dampers & valves",
-    summary:
-      "Belimo actuators and control valves selected, mounted, wired and stroke-tested against the BAS command.",
-    work: [
-      "Damper and valve actuator replacement",
-      "Spring-return and fail-safe checks",
-      "Feedback signal verification",
-    ],
-  },
-  {
-    id: "equipment",
-    icon: "Factory",
-    title: "Equipment & plant integration",
-    summary:
-      "Rooftop units, air handlers, boilers and chillers tied into the building automation system, including Carrier ComfortLink chillers.",
-    work: [
-      "Chiller and boiler enable and status",
-      "RTU and AHU sequences",
-      "Fire alarm shutdown interlocks",
-    ],
-  },
-  {
-    id: "service",
-    icon: "Search",
-    title: "Troubleshooting & service calls",
-    summary:
-      "When a unit won't run or a point reads wrong, we trace the signal from the controller to the device and fix the cause.",
-    work: [
-      "Analog and digital signal tracing",
-      "Network and communication faults",
-      "Written notes on what was found and fixed",
+      "Schneider Electric and Prolon controllers",
+      "VFD startup and BACnet integration",
+      "Belimo actuators, valves and dampers",
+      "Controls troubleshooting and service calls",
     ],
   },
 ];
 
-export const systems = [
-  "BACnet MS/TP",
-  "BACnet/IP",
-  "DDC controllers",
-  "VFDs",
-  "Belimo actuators",
-  "0–10 VDC",
-  "4–20 mA",
-  "24 VAC",
-  "Point-to-point",
-  "Fire shutdown",
+export const systemGroups = [
+  { trade: "Plumbing", items: ["Copper pipe", "PVC pipe", "Backflow", "Hydronic"] },
+  { trade: "Ductwork", items: ["Rectangular", "Spiral", "Diffusers & grilles"] },
+  { trade: "Controls", items: ["DDC", "VFDs", "BACnet", "Actuators"] },
 ];
 
 export const process = [
-  { title: "Site walk", text: "We look at the equipment, the drawings and what isn't working." },
-  { title: "Install & wire", text: "Controllers, drives, actuators and sensors mounted and wired to the drawings." },
-  { title: "Program & commission", text: "Sequences loaded, points checked end to end, network brought online." },
-  { title: "Hand over", text: "Final checks with you, plus notes on what was installed and tested." },
+  { title: "Site walk", text: "We look at the building, the drawings and what needs to be done." },
+  { title: "Install", text: "Piping, ductwork and controls installed to the drawings." },
+  { title: "Test & start up", text: "Piping tested, ductwork checked and controls commissioned end to end." },
+  { title: "Hand over", text: "Final walk-through with you, plus notes on what was installed and tested." },
 ];

@@ -89,7 +89,7 @@ export function getHelpReply(message: string): HelpReply {
   }
   if (/\b(services?|offer|what do you do|what does aj|work do you|capabilit\w*)\b/.test(query)) {
     return {
-      text: `AJ EME works on ${services.map((service) => service.title.toLowerCase()).join(", ")}.`,
+      text: `AJ EME handles ${services.map((service) => service.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} for commercial buildings, on new construction, remodels and service calls.`,
       links: [{ label: "See services", href: "/#services" }, request],
     };
   }

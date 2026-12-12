@@ -47,7 +47,7 @@ export default function HydronicTerminalCheckoutPage() {
 
   return <main className="dashboard-app">
     <header className="main-navbar"><div className="navbar-inner hvac-navbar">
-      <Link className="dashboard-brand" href="/" aria-label="AJ EME home"><img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" /><div><strong>AJ EME</strong><small>HVAC controls &amp; building automation</small></div></Link>
+      <Link className="dashboard-brand" href="/" aria-label="AJ EME home"><img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" /><div><strong>AJ EME</strong><small>Plumbing, ductwork &amp; controls</small></div></Link>
       <Link className="hvac-back-link" href="/tools"><ArrowLeft aria-hidden="true" /><span>Back to tools</span></Link>
     </div></header>
     <div className="dashboard-content hvac-page voltage-page">

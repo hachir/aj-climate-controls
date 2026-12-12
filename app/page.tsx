@@ -1,19 +1,14 @@
 import type { CSSProperties } from "react";
 import {
   Cable,
-  Cpu,
-  Factory,
   Fan,
   Flame,
   Gauge,
   Mail,
   MapPin,
-  Network,
   Phone,
-  Search,
   Settings2,
   Siren,
-  SlidersHorizontal,
   Waves,
   Zap,
 } from "lucide-react";
@@ -21,11 +16,10 @@ import { EquipmentGrid } from "@/components/site/equipment-grid";
 import { ServiceRequestForm } from "@/components/site/service-request-form";
 import { SiteHeader } from "@/components/site/site-header";
 import styles from "@/components/site/site.module.css";
-import { about, company, process, services, systems } from "@/lib/site-content";
+import { about, company, process, services, systemGroups } from "@/lib/site-content";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "@/lib/support";
 import { toolDirectory } from "@/lib/tool-directory";
 
-const serviceIcons = { Cpu, Gauge, Network, SlidersHorizontal, Factory, Search };
 const toolIcons = { Cable, Fan, Flame, Gauge, Settings2, Siren, Waves, Zap };
 
 export default function HomePage() {
@@ -37,11 +31,11 @@ export default function HomePage() {
       <main id="main">
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroText}>
-            <h1 id="hero-title">We wire, program and commission the controls that run your building.</h1>
+            <h1 id="hero-title">Plumbing, ductwork and controls for commercial buildings.</h1>
             <p>
-              AJ EME handles building automation, VFD startups, BACnet integration and controls
-              troubleshooting for developers, builders, building owners and property managers
-              across the Wasatch Front.
+              AJ EME installs and services plumbing, sheet metal ductwork and building controls
+              for developers, builders, building owners and property managers across the
+              Wasatch Front.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.buttonPrimary} href="#request">Request service</a>
@@ -52,24 +46,33 @@ export default function HomePage() {
           </div>
           <figure className={styles.heroPanel}>
             <img
-              src="/gallery/prolon.webp"
-              alt="Building automation controllers wired on a control panel backplate"
+              src="/gallery/plumbing-check.webp"
+              alt="Technician checking valves and piping in a mechanical room"
               width="1200"
-              height="900"
+              height="750"
               fetchPriority="high"
             />
           </figure>
 
-          <div className={styles.rail} aria-label="Systems we work with">
-            <p>Systems we work with</p>
-            <ul>
-              {systems.map((system, index) => (
-                <li key={system} style={{ "--i": index } as CSSProperties}>
-                  <span aria-hidden="true" className={styles.screw} />
-                  {system}
-                </li>
-              ))}
-            </ul>
+          <div className={styles.rail} aria-label="What we work on">
+            <div className={styles.railTrack}>
+              {systemGroups.map((group, groupIndex) => {
+                const offset = systemGroups.slice(0, groupIndex).reduce((total, item) => total + item.items.length, 0);
+                return (
+                  <div className={styles.railGroup} key={group.trade}>
+                    <p>{group.trade}</p>
+                    <ul>
+                      {group.items.map((item, index) => (
+                        <li key={item} style={{ "--i": offset + index } as CSSProperties}>
+                          <span aria-hidden="true" className={styles.screw} />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -77,24 +80,23 @@ export default function HomePage() {
           <div className={styles.sectionHead}>
             <h2 id="services-title">What we do</h2>
             <p>
-              Controls work from the first wire to the final checkout, on new construction,
-              retrofits and service calls.
+              Three trades for commercial buildings, on new construction, remodels and
+              service calls.
             </p>
           </div>
           <ul className={styles.services}>
-            {services.map((service) => {
-              const Icon = serviceIcons[service.icon];
-              return (
-                <li key={service.id}>
-                  <Icon aria-hidden="true" />
+            {services.map((service) => (
+              <li key={service.id}>
+                <img src={`/gallery/${service.image}.webp`} alt={service.imageAlt} loading="lazy" decoding="async" />
+                <div>
                   <h3>{service.title}</h3>
                   <p>{service.summary}</p>
                   <ul>
                     {service.work.map((item) => <li key={item}>{item}</li>)}
                   </ul>
-                </li>
-              );
-            })}
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
 
@@ -125,7 +127,7 @@ export default function HomePage() {
         <section id="equipment" className={styles.section} aria-labelledby="equipment-title">
           <div className={styles.sectionHead}>
             <h2 id="equipment-title">Equipment we work on</h2>
-            <p>Controllers, drives, actuators, rooftop units and plant equipment we install, wire and service.</p>
+            <p>Piping, ductwork, controls and the equipment they serve.</p>
           </div>
           <EquipmentGrid />
         </section>
@@ -191,7 +193,7 @@ export default function HomePage() {
             <img src="/logo-mark.svg" alt="" width="44" height="44" />
             <div>
               <strong>{company.name}</strong>
-              <p>HVAC controls and building automation for commercial buildings across {company.serviceArea}.</p>
+              <p>Plumbing, ductwork and controls for commercial buildings across {company.serviceArea}.</p>
             </div>
           </div>
           <nav aria-label="Footer">

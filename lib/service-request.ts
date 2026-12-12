@@ -1,12 +1,9 @@
 // Shared by the request form and /api/service-requests so both apply the same rules.
 
 export const serviceOptions = [
-  "Building automation & DDC",
-  "VFD startup & commissioning",
-  "BACnet integration",
-  "Actuators, dampers & valves",
-  "Equipment & plant integration",
-  "Troubleshooting & service call",
+  "Plumbing",
+  "Ductwork",
+  "Controls & building automation",
   "Something else",
 ] as const;
 
