@@ -1,4 +1,6 @@
+import { env } from "cloudflare:workers";
 import { getD1 } from "../../../db";
+import { sendNotification, type NotificationSettings } from "../../../lib/request-notification";
 import { formatReference, validateServiceRequest } from "../../../lib/service-request";
 
 const MAX_BODY_BYTES = 8_000;
@@ -24,6 +26,7 @@ export async function POST(request: Request) {
   if (result.spam) return json({ reference: formatReference(0) }, 201);
 
   const { name, company, email, phone, location, service, urgency, message } = result.value;
+  let reference: string;
   try {
     const row = await getD1()
       .prepare(
@@ -32,7 +35,7 @@ export async function POST(request: Request) {
       )
       .bind(name, company, email, phone, location, service, urgency, message)
       .first<{ id: number }>();
-    return json({ reference: formatReference(row?.id ?? 0) }, 201);
+    reference = formatReference(row?.id ?? 0);
   } catch (error) {
     console.error("service request insert failed", error);
     return json(
@@ -40,4 +43,11 @@ export async function POST(request: Request) {
       503,
     );
   }
+
+  // The request is already saved, so an email failure is logged but never shown
+  // to the customer as a failed request.
+  const notification = await sendNotification(result.value, reference, env as unknown as NotificationSettings);
+  if (!notification.sent) console.error("service request email not sent", reference, notification.reason);
+
+  return json({ reference }, 201);
 }

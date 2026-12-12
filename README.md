@@ -16,6 +16,24 @@ West Haven, Utah. Built with Vinext, React, TypeScript, Cloudflare D1 and Drizzl
 Company details and copy live in `lib/site-content.ts`. Request validation is shared by
 the form and the API in `lib/service-request.ts`.
 
+### Request emails
+
+Each saved request is also emailed to AJ EME through [Resend](https://resend.com).
+The email's Reply-To is the customer, so replying answers them directly. Set these
+on the Worker in the Cloudflare dashboard (Workers & Pages > aj-climate-controls >
+Settings > Variables and Secrets):
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Secret | API key from resend.com (required) |
+| `NOTIFY_EMAIL` | Text | Who receives requests. Defaults to `aj@emeutah.com` |
+| `EMAIL_FROM` | Text | Sender, e.g. `AJ EME Website <requests@emeutah.com>`, once emeutah.com is verified in Resend |
+
+Until a domain is verified, Resend's test sender `onboarding@resend.dev` is used, and it
+can only email the address the Resend account was created with. If the key is missing
+or Resend fails, the request is still saved and the error is logged
+(`service request email not sent`) in the Worker's logs. Code: `lib/request-notification.ts`.
+
 ### Reading service requests
 
 Requests are stored in D1. To list the newest ones:
