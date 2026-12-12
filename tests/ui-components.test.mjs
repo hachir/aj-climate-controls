@@ -117,5 +117,5 @@ test("help reuses the palette and the logo mark matches the favicon", async () =
   assert.match(chat, /color: var\(--primary-foreground\)/);
   assert.equal(logo, favicon);
   assert.match(logo, /aj-safety/);
-  assert.match(logo, /#F26A1B/);
+  assert.match(logo, /#F5C400/);
 });

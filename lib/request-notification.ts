@@ -61,7 +61,7 @@ export function buildNotification(request: ServiceRequest, reference: string, se
     html:
       `<p>New service request from the website.</p>` +
       `<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${table}</table>` +
-      `<p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;border-left:3px solid #f26a1b;padding-left:12px">${escapeHtml(request.message)}</p>` +
+      `<p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;border-left:3px solid #f5c400;padding-left:12px">${escapeHtml(request.message)}</p>` +
       `<p style="font-family:Arial,sans-serif;font-size:13px;color:#555">Reply to this email to answer the customer.</p>`,
   };
 }

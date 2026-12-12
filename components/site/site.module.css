@@ -1,4 +1,4 @@
-/* AJ EME customer site. Dark steel enclosure palette, safety orange only for
+/* AJ EME customer site. Dark steel enclosure palette, safety yellow only for
    actions and the live accents. Archivo with its width axis carries the type. */
 
 .site {
@@ -10,8 +10,8 @@
   --steel-600: #4a525a;
   --label: #ece8e2;
   --muted: #a8aeb5;
-  --orange: #f26a1b;
-  --orange-hot: #ff8238;
+  --yellow: #f5c400;
+  --yellow-hot: #ffd633;
   --spec: #e8e5df;
   --gutter: clamp(20px, 4vw, 48px);
   --measure: 1240px;
@@ -54,7 +54,7 @@
 .site a { color: inherit; }
 
 .site :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--yellow);
   outline-offset: 3px;
 }
 
@@ -94,14 +94,14 @@
 .buttonGhost svg { width: 18px; height: 18px; }
 
 .buttonPrimary {
-  border: 1px solid var(--orange);
-  background: var(--orange);
+  border: 1px solid var(--yellow);
+  background: var(--yellow);
   color: var(--steel-950) !important;
 }
 .buttonPrimary:hover {
-  background: var(--orange-hot);
-  border-color: var(--orange-hot);
-  box-shadow: 0 8px 24px -10px rgba(242, 106, 27, 0.9);
+  background: var(--yellow-hot);
+  border-color: var(--yellow-hot);
+  box-shadow: 0 8px 24px -10px rgba(245, 196, 0, 0.9);
 }
 .buttonPrimary:disabled { opacity: 0.65; cursor: progress; }
 
@@ -160,7 +160,7 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.headerPhone svg { width: 16px; height: 16px; color: var(--orange); }
+.headerPhone svg { width: 16px; height: 16px; color: var(--yellow); }
 .headerActions .buttonPrimary { min-height: 42px; padding: 10px 18px; }
 
 .menuButton {
@@ -294,7 +294,7 @@
   align-items: baseline;
   margin: 0;
   padding: 6px 12px;
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--yellow);
   border-radius: 2px;
   background: rgb(22 25 28 / 0.82);
   color: var(--label);
@@ -303,7 +303,7 @@
   backdrop-filter: blur(4px);
 }
 .slideCaption span {
-  color: var(--orange-hot);
+  color: var(--yellow-hot);
   font-variant-numeric: tabular-nums;
 }
 
@@ -329,8 +329,8 @@
 .slideNext { right: 12px; }
 .slider:hover .slideArrow,
 .slideArrow:focus-visible { opacity: 1; }
-.slideArrow:hover { border-color: var(--orange); background: var(--orange); }
-.slideArrow:focus-visible { outline: 2px solid var(--orange-hot); outline-offset: 2px; }
+.slideArrow:hover { border-color: var(--yellow); background: var(--yellow); color: var(--steel-950); }
+.slideArrow:focus-visible { outline: 2px solid var(--yellow-hot); outline-offset: 2px; }
 
 .slideDots {
   display: flex;
@@ -355,11 +355,11 @@
   inset: -10px 0;
 }
 .slideDots button:hover { background: var(--muted); }
-.slideDots button:focus-visible { outline: 2px solid var(--orange-hot); outline-offset: 3px; }
+.slideDots button:focus-visible { outline: 2px solid var(--yellow-hot); outline-offset: 3px; }
 .slideDots span {
   position: absolute;
   inset: 0;
-  background: var(--orange);
+  background: var(--yellow);
   transform-origin: left;
   animation: slideProgress linear forwards;
 }
@@ -445,7 +445,7 @@
   animation: snap 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
   animation-delay: calc(var(--i, 0) * 55ms + 650ms);
 }
-.railGroup li:first-child { border-top-color: var(--orange); }
+.railGroup li:first-child { border-top-color: var(--yellow); }
 
 .screw {
   width: 12px;
@@ -516,7 +516,7 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-bottom: 3px solid var(--orange);
+  border-bottom: 3px solid var(--yellow);
 }
 .services > li > div {
   display: flex;
@@ -548,7 +548,7 @@
   width: 10px;
   height: 4px;
   border-radius: 1px;
-  background: var(--orange);
+  background: var(--yellow);
   transform: translateY(-3px);
 }
 
@@ -558,11 +558,11 @@
 @media (max-width: 900px) {
   .services { grid-template-columns: 1fr; }
   .services > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .services > li > img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--orange); }
+  .services > li > img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--yellow); }
 }
 @media (max-width: 600px) {
   .services > li { display: flex; }
-  .services > li > img { aspect-ratio: 3 / 2; border-right: 0; border-bottom: 3px solid var(--orange); }
+  .services > li > img { aspect-ratio: 3 / 2; border-right: 0; border-bottom: 3px solid var(--yellow); }
 }
 
 /* Process: four terminals on one wire. */
@@ -583,7 +583,7 @@
   left: 22px;
   right: calc(25% - 46px);
   height: 2px;
-  background: var(--orange);
+  background: var(--yellow);
 }
 .process li { position: relative; display: grid; gap: 12px; align-content: start; }
 .process p { max-width: 30ch; color: var(--muted); }
@@ -593,7 +593,7 @@
   width: 44px;
   height: 44px;
   margin-bottom: 8px;
-  border: 2px solid var(--orange);
+  border: 2px solid var(--yellow);
   border-radius: 3px;
   background: var(--steel-850);
   font-size: 1.1rem;
@@ -774,8 +774,8 @@
   line-height: 1.3;
   text-decoration: none;
 }
-.toolList a:hover { color: var(--orange-hot); }
-.toolList svg { flex: none; width: 20px; height: 20px; color: var(--orange); }
+.toolList a:hover { color: var(--yellow-hot); }
+.toolList svg { flex: none; width: 20px; height: 20px; color: var(--yellow); }
 
 @media (max-width: 900px) {
   .tools { grid-template-columns: 1fr; }
@@ -815,7 +815,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--yellow);
   border-radius: 3px;
   font-weight: 700;
   font-stretch: 85%;
@@ -842,10 +842,10 @@
   color: var(--muted);
   font-size: 0.9375rem;
 }
-.contact dt svg { width: 16px; height: 16px; color: var(--orange); }
+.contact dt svg { width: 16px; height: 16px; color: var(--yellow); }
 .contact dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .contact a { text-decoration: none; }
-.contact a:hover { color: var(--orange-hot); }
+.contact a:hover { color: var(--yellow-hot); }
 
 .formPanel {
   padding: clamp(24px, 3.5vw, 40px);
@@ -883,15 +883,15 @@
 .form textarea::placeholder { color: #7e868e; }
 .form input:focus-visible,
 .form select:focus-visible,
-.form textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
-.form [aria-invalid="true"] { border-color: #ff7a59; }
-.fieldError { color: #ffab8f; font-size: 0.875rem; font-weight: 520; }
+.form textarea:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: var(--yellow); }
+.form [aria-invalid="true"] { border-color: #f87171; }
+.fieldError { color: #fca5a5; font-size: 0.875rem; font-weight: 520; }
 .form .buttonPrimary { justify-self: start; min-width: 180px; }
 
 .formAlert {
   padding: 12px 14px;
-  border-left: 3px solid #ff7a59;
-  background: rgba(255, 122, 89, 0.1);
+  border-left: 3px solid #f87171;
+  background: rgba(248, 113, 113, 0.1);
   font-size: 0.9375rem;
 }
 .formAlert a { font-weight: 650; }
@@ -905,7 +905,7 @@
 }
 
 .formDone { display: grid; gap: 14px; justify-items: start; }
-.formDone > svg { width: 36px; height: 36px; color: var(--orange); }
+.formDone > svg { width: 36px; height: 36px; color: var(--yellow); }
 .formDone p { color: var(--muted); }
 .formDone strong { color: var(--label); }
 .formDoneActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
@@ -1021,9 +1021,9 @@
   animation-delay: calc(var(--n, 0) * 380ms + 200ms);
 }
 @keyframes energize {
-  0% { border-color: var(--steel-600); color: var(--muted); box-shadow: 0 0 0 0 rgba(242, 106, 27, 0); }
-  35% { border-color: var(--orange); color: var(--label); background: var(--orange); box-shadow: 0 0 0 8px rgba(242, 106, 27, 0.25); }
-  100% { border-color: var(--orange); color: var(--label); background: var(--steel-850); box-shadow: 0 0 0 0 rgba(242, 106, 27, 0); }
+  0% { border-color: var(--steel-600); color: var(--muted); box-shadow: 0 0 0 0 rgba(245, 196, 0, 0); }
+  35% { border-color: var(--yellow); color: var(--steel-950); background: var(--yellow); box-shadow: 0 0 0 8px rgba(245, 196, 0, 0.25); }
+  100% { border-color: var(--yellow); color: var(--label); background: var(--steel-850); box-shadow: 0 0 0 0 rgba(245, 196, 0, 0); }
 }
 @media (max-width: 860px) {
   .process::before { transform-origin: center top; }
@@ -1090,8 +1090,8 @@
   35%, 100% { transform: translateX(130%); }
 }
 @keyframes ctaPulse {
-  0% { box-shadow: 0 0 0 0 rgba(242, 106, 27, 0.6); }
-  55%, 100% { box-shadow: 0 0 0 14px rgba(242, 106, 27, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(245, 196, 0, 0.6); }
+  55%, 100% { box-shadow: 0 0 0 14px rgba(245, 196, 0, 0); }
 }
 @keyframes wrenchTurn {
   0% { transform: rotate(0); }
