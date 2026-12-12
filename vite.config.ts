@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
@@ -7,6 +8,17 @@ const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
 const { d1, r2 } = hostingConfig;
+
+// Standalone Cloudflare hosting (Workers Builds, which sets WORKERS_CI=1).
+// Outside Workers Builds (ChatGPT Sites, local dev) the placeholder database is
+// used exactly as before, so both hosts build this code. CLOUDFLARE_D1_DATABASE_ID
+// overrides the database in either case.
+const CLOUDFLARE_D1_DATABASE_ID = "ef91d10c-01f2-4d84-be02-dd0f13ebd1af";
+const cloudflareD1DatabaseId =
+  process.env.CLOUDFLARE_D1_DATABASE_ID?.trim() ||
+  (process.env.WORKERS_CI === "1" ? CLOUDFLARE_D1_DATABASE_ID : undefined);
+const cloudflareD1DatabaseName =
+  process.env.CLOUDFLARE_D1_DATABASE_NAME?.trim() || "aj-climate-controls-db";
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -18,8 +30,12 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: cloudflareD1DatabaseId
+            ? cloudflareD1DatabaseName
+            : "site-creator-d1",
+          database_id:
+            cloudflareD1DatabaseId || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          migrations_dir: fileURLToPath(new URL("./drizzle", import.meta.url)),
         },
       ]
     : [],
