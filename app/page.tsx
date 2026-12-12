@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { EquipmentGrid } from "@/components/site/equipment-grid";
 import { HeroSlider } from "@/components/site/hero-slider";
+import { Motion } from "@/components/site/motion";
 import { ServiceRequestForm } from "@/components/site/service-request-form";
 import { SiteHeader } from "@/components/site/site-header";
 import styles from "@/components/site/site.module.css";
@@ -25,7 +26,8 @@ const toolIcons = { Cable, Fan, Flame, Gauge, Settings2, Siren, Waves, Zap };
 
 export default function HomePage() {
   return (
-    <div className={styles.site}>
+    <div className={styles.site} data-motion-root>
+      <Motion />
       <a className={styles.skipLink} href="#main">Skip to content</a>
       <SiteHeader />
 
@@ -70,14 +72,14 @@ export default function HomePage() {
         </section>
 
         <section id="services" className={styles.section} aria-labelledby="services-title">
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 id="services-title">What we do</h2>
             <p>
               Plumbing, ductwork, controls and equipment installation for commercial
               buildings, on new construction, remodels and service calls.
             </p>
           </div>
-          <ul className={styles.services}>
+          <ul className={styles.services} data-reveal="stagger">
             {services.map((service) => (
               <li key={service.id}>
                 <img src={`/gallery/${service.image}.webp`} alt={service.imageAlt} loading="lazy" decoding="async" />
@@ -94,10 +96,10 @@ export default function HomePage() {
         </section>
 
         <section className={`${styles.section} ${styles.processSection}`} aria-labelledby="process-title">
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 id="process-title">How a job runs</h2>
           </div>
-          <ol className={styles.process}>
+          <ol className={styles.process} data-reveal="stagger">
             {process.map((step, index) => (
               <li key={step.title}>
                 <span className={styles.terminal} aria-hidden="true">{index + 1}</span>
@@ -109,8 +111,8 @@ export default function HomePage() {
         </section>
 
         <section id="about" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
-          <h2 id="about-title">About AJ EME</h2>
-          <div className={styles.aboutText}>
+          <h2 id="about-title" data-reveal>About AJ EME</h2>
+          <div className={styles.aboutText} data-reveal>
             <p className={styles.lead}>{about.intro}</p>
             <h3>Our story</h3>
             <p>{about.story}</p>
@@ -118,15 +120,17 @@ export default function HomePage() {
         </section>
 
         <section id="equipment" className={styles.section} aria-labelledby="equipment-title">
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 id="equipment-title">Equipment we work on</h2>
             <p>Piping, ductwork, controls and the equipment they serve.</p>
           </div>
-          <EquipmentGrid />
+          <div data-reveal>
+            <EquipmentGrid />
+          </div>
         </section>
 
         <section className={`${styles.section} ${styles.tools}`} aria-labelledby="tools-title">
-          <div className={styles.toolsIntro}>
+          <div className={styles.toolsIntro} data-reveal>
             <h2 id="tools-title">Field tools for technicians</h2>
             <p>
               Free checkout guides and calculators for VFDs, BACnet MS/TP, boilers, rooftop units
@@ -134,7 +138,7 @@ export default function HomePage() {
             </p>
             <a className={styles.buttonGhost} href="/tools">Open field tools</a>
           </div>
-          <ul className={styles.toolList}>
+          <ul className={styles.toolList} data-reveal="stagger">
             {toolDirectory.map((tool) => {
               const Icon = toolIcons[tool.icon];
               const href = tool.href.startsWith("#") ? `/tools${tool.href}` : tool.href;
@@ -151,7 +155,7 @@ export default function HomePage() {
         </section>
 
         <section id="request" className={`${styles.section} ${styles.request}`} aria-labelledby="request-title">
-          <div id="contact" className={styles.requestInfo}>
+          <div id="contact" className={styles.requestInfo} data-reveal>
             <h2 id="request-title">Request service</h2>
             <p>Tell us about the building and the problem. We reply by email to plan the next step.</p>
             <ol className={styles.nextSteps}>
@@ -174,7 +178,7 @@ export default function HomePage() {
               </div>
             </dl>
           </div>
-          <div className={styles.formPanel}>
+          <div className={styles.formPanel} data-reveal>
             <ServiceRequestForm />
           </div>
         </section>

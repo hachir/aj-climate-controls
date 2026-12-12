@@ -88,7 +88,7 @@
   line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 200ms ease;
 }
 .buttonPrimary svg,
 .buttonGhost svg { width: 18px; height: 18px; }
@@ -98,7 +98,11 @@
   background: var(--orange);
   color: var(--steel-950) !important;
 }
-.buttonPrimary:hover { background: var(--orange-hot); border-color: var(--orange-hot); }
+.buttonPrimary:hover {
+  background: var(--orange-hot);
+  border-color: var(--orange-hot);
+  box-shadow: 0 8px 24px -10px rgba(242, 106, 27, 0.9);
+}
 .buttonPrimary:disabled { opacity: 0.65; cursor: progress; }
 
 .buttonGhost {
@@ -439,7 +443,7 @@
   font-weight: 640;
   white-space: nowrap;
   animation: snap 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
-  animation-delay: calc(var(--i, 0) * 55ms + 200ms);
+  animation-delay: calc(var(--i, 0) * 55ms + 650ms);
 }
 .railGroup li:first-child { border-top-color: var(--orange); }
 
@@ -958,3 +962,108 @@
 
 /* Product shots have white backgrounds; blend them into the spec-sheet tile. */
 .tile:not([data-photo="true"]) img { mix-blend-mode: multiply; }
+
+/* ---------- Motion ---------- */
+
+/* Hero lands on page load: headline, text, buttons, then the panel photo. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.heroText h1 { animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
+.heroText p { animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
+.heroActions { animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 320ms both; }
+.heroPanel { animation: panelIn 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both; }
+
+/* Blocks rise into place as they scroll into view (set up by motion.tsx). */
+.site[data-motion="on"] [data-reveal] {
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site[data-motion="on"] [data-reveal]:not([data-reveal="stagger"]):not([data-visible]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.site[data-motion="on"] [data-reveal="stagger"] > * {
+  transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--n, 0) * 90ms);
+}
+.site[data-motion="on"] [data-reveal="stagger"]:not([data-visible]) > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal="stagger"] > :nth-child(2) { --n: 1; }
+[data-reveal="stagger"] > :nth-child(3) { --n: 2; }
+[data-reveal="stagger"] > :nth-child(4) { --n: 3; }
+[data-reveal="stagger"] > :nth-child(5) { --n: 4; }
+[data-reveal="stagger"] > :nth-child(6) { --n: 5; }
+[data-reveal="stagger"] > :nth-child(7) { --n: 6; }
+[data-reveal="stagger"] > :nth-child(8) { --n: 7; }
+[data-reveal="stagger"] > :nth-child(9) { --n: 8; }
+[data-reveal="stagger"] > :nth-child(n + 10) { --n: 9; }
+
+/* How a job runs: the wire draws across, and each terminal lights in turn. */
+.process::before {
+  transform-origin: left center;
+  transition: transform 1400ms cubic-bezier(0.45, 0, 0.2, 1) 200ms;
+}
+.site[data-motion="on"] .process:not([data-visible])::before { transform: scaleX(0); }
+.terminal { transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease, box-shadow 600ms ease; }
+.site[data-motion="on"] .process:not([data-visible]) .terminal {
+  border-color: var(--steel-600);
+  color: var(--muted);
+}
+.site[data-motion="on"] .process[data-visible] .terminal {
+  animation: energize 900ms ease both;
+  animation-delay: calc(var(--n, 0) * 380ms + 200ms);
+}
+@keyframes energize {
+  0% { border-color: var(--steel-600); color: var(--muted); box-shadow: 0 0 0 0 rgba(242, 106, 27, 0); }
+  35% { border-color: var(--orange); color: var(--label); background: var(--orange); box-shadow: 0 0 0 8px rgba(242, 106, 27, 0.25); }
+  100% { border-color: var(--orange); color: var(--label); background: var(--steel-850); box-shadow: 0 0 0 0 rgba(242, 106, 27, 0); }
+}
+@media (max-width: 860px) {
+  .process::before { transform-origin: center top; }
+  .site[data-motion="on"] .process:not([data-visible])::before { transform: scaleY(0); }
+}
+
+/* Photos fade in as they load or when a filter changes. */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.tile img { animation: fadeIn 500ms ease both; }
+.tile { transition: border-color 160ms ease, transform 200ms ease; }
+.tile:hover { transform: translateY(-2px); }
+
+/* Service photos ease in closer on hover. */
+.services > li { overflow: hidden; }
+.services > li > img { transition: filter 400ms ease; }
+.services > li:hover > img { filter: brightness(1.08) saturate(1.1); }
+
+/* Photo viewer and mobile menu open with a short movement. */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.lightbox[open] { animation: pop 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.mobileMenu[data-open="true"] { animation: drop 220ms ease both; }
+
+/* Request sent: the check mark pops in. */
+.formDone > svg { animation: pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
