@@ -67,7 +67,7 @@ The site can be hosted on your own Cloudflare account with Workers Builds, so
 every push to `main` deploys automatically.
 
 1. In **Workers & Pages**, import this GitHub repository with the project name
-   `aj-eme` (it must match the Worker name in `vite.config.ts`).
+   `aj-climate-controls` (it must match the Worker name in `vite.config.ts`).
 2. Set the build command to `npm run build` and the deploy command to
    `npm run deploy`.
 

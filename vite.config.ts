@@ -19,9 +19,9 @@ const cloudflareD1DatabaseId =
   (process.env.WORKERS_CI === "1" ? CLOUDFLARE_D1_DATABASE_ID : undefined);
 const cloudflareD1DatabaseName =
   process.env.CLOUDFLARE_D1_DATABASE_NAME?.trim() || "aj-climate-controls-db";
-// The Worker name sets the workers.dev address (aj-eme.<subdomain>.workers.dev)
+// The Worker name sets the workers.dev address (aj-climate-controls.<subdomain>.workers.dev)
 // and must match the Worker connected in Workers Builds.
-const CLOUDFLARE_WORKER_NAME = "aj-eme";
+const CLOUDFLARE_WORKER_NAME = "aj-climate-controls";
 const isWorkersBuild = process.env.WORKERS_CI === "1";
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
