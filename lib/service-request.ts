@@ -4,6 +4,7 @@ export const serviceOptions = [
   "Plumbing",
   "Ductwork",
   "Controls & building automation",
+  "Chiller, boiler or rooftop unit",
   "Something else",
 ] as const;
 

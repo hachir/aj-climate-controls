@@ -33,9 +33,9 @@ export default function HomePage() {
           <div className={styles.heroText}>
             <h1 id="hero-title">Plumbing, ductwork and controls for commercial buildings.</h1>
             <p>
-              AJ EME installs and services plumbing, sheet metal ductwork and building controls
-              for developers, builders, building owners and property managers across the
-              Wasatch Front.
+              AJ EME installs and services plumbing, sheet metal ductwork and building controls,
+              and installs chillers, boilers and rooftop units, for developers, builders,
+              building owners and property managers across the Wasatch Front.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.buttonPrimary} href="#request">Request service</a>
@@ -80,8 +80,8 @@ export default function HomePage() {
           <div className={styles.sectionHead}>
             <h2 id="services-title">What we do</h2>
             <p>
-              Three trades for commercial buildings, on new construction, remodels and
-              service calls.
+              Plumbing, ductwork, controls and equipment installation for commercial
+              buildings, on new construction, remodels and service calls.
             </p>
           </div>
           <ul className={styles.services}>
@@ -193,7 +193,7 @@ export default function HomePage() {
             <img src="/logo-mark.svg" alt="" width="44" height="44" />
             <div>
               <strong>{company.name}</strong>
-              <p>Plumbing, ductwork and controls for commercial buildings across {company.serviceArea}.</p>
+              <p>Plumbing, ductwork, controls and equipment installation for commercial buildings across {company.serviceArea}.</p>
             </div>
           </div>
           <nav aria-label="Footer">

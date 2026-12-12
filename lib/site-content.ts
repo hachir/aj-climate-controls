@@ -28,7 +28,7 @@ export type Service = {
   work: string[];
 };
 
-// Ordered by company priority: plumbing first, then ductwork, then controls.
+// Ordered by company priority: plumbing, ductwork, controls, then equipment installation.
 export const services: Service[] = [
   {
     id: "plumbing",
@@ -71,17 +71,32 @@ export const services: Service[] = [
       "Controls troubleshooting and service calls",
     ],
   },
+  {
+    id: "equipment",
+    title: "Chillers, boilers & rooftop units",
+    image: "rooftop-city",
+    imageAlt: "Packaged rooftop unit installed on a commercial roof",
+    summary:
+      "Installation of chillers, boilers and rooftop units, with the piping, ductwork and controls that go with them.",
+    work: [
+      "Air-cooled chillers",
+      "Boilers and hydronic systems",
+      "Packaged rooftop units (RTUs)",
+      "Controls tie-in at startup",
+    ],
+  },
 ];
 
 export const systemGroups = [
   { trade: "Plumbing", items: ["Copper pipe", "PVC pipe", "Backflow", "Hydronic"] },
   { trade: "Ductwork", items: ["Rectangular", "Spiral", "Diffusers & grilles"] },
   { trade: "Controls", items: ["DDC", "VFDs", "BACnet", "Actuators"] },
+  { trade: "Equipment", items: ["Chillers", "Boilers", "RTUs"] },
 ];
 
 export const process = [
   { title: "Site walk", text: "We look at the building, the drawings and what needs to be done." },
-  { title: "Install", text: "Piping, ductwork and controls installed to the drawings." },
-  { title: "Test & start up", text: "Piping tested, ductwork checked and controls commissioned end to end." },
+  { title: "Install", text: "Piping, ductwork, equipment and controls installed to the drawings." },
+  { title: "Test & start up", text: "Piping tested, equipment started up and controls commissioned end to end." },
   { title: "Hand over", text: "Final walk-through with you, plus notes on what was installed and tested." },
 ];
