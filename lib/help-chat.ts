@@ -96,16 +96,16 @@ export function getHelpReply(message: string): HelpReply {
       links: [{ label: "Open the service calendar", href: "/#schedule" }],
     };
   }
-  if (/\b(equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
+  if (/\b(gallery|equipment gallery|equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
     return {
-      text: "In Equipment status, search by name, type, or location. Use Filter by status to narrow the list. To see the oldest service dates first, choose Service (oldest first) under Sort equipment. Equipment with no service date appear last. Reset equipment view clears the search and status filter and restores the default order. Changing a status updates the dashboard record; it does not operate the physical equipment.",
-      links: [{ label: "Find equipment", href: "/#equipment" }],
+      text: "Open Gallery and choose a category to browse HVAC photos. Select a photo to enlarge it. This gallery does not operate equipment or show live equipment status.",
+      links: [{ label: "View gallery", href: "/#gallery" }],
     };
   }
   if (!/\bfire\b/.test(query) && /\b(alarms?|acknowledge|acknowledging)\b/.test(query)) {
     return {
-      text: "Review Active alarms on the dashboard. Acknowledge marks an alarm as acknowledged in the dashboard; it does not fix the underlying issue or reset physical equipment. Follow your site's approved response procedures.",
-      links: [{ label: "Review active alarms", href: "/#alarms" }],
+      text: "This dashboard no longer displays alarms. This chat does not fix faults or acknowledge alarms. Follow your site's approved response procedures.",
+      links: [{ label: "Service schedule", href: "/#schedule" }],
     };
   }
   if (/\b(dark|light|theme)\b/.test(query)) {

@@ -5,7 +5,7 @@ import {
   Activity,
   AirVent,
   AlertTriangle,
-  BellRing,
+  Images,
   Building2,
   CalendarDays,
   CheckCircle2,
@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
-import { defaultEquipmentView, filterEquipment, isEquipmentViewCustomized } from "@/lib/equipment-search";
+import { EquipmentGallery } from "@/components/equipment-gallery";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "@/lib/support";
 
 import { Button } from "@/components/ui/button";
@@ -112,16 +112,6 @@ type WorkOrder = {
   createdAt: string;
 };
 
-type Alarm = {
-  id: number;
-  code: string;
-  equipmentName: string;
-  severity: "Warning" | "High" | "Critical";
-  message: string;
-  status: "Active" | "Acknowledged";
-  createdAt: string;
-};
-
 type Reading = {
   time: string;
   zoneTemp: number;
@@ -149,11 +139,9 @@ type DashboardData = {
     onlineAssets: number;
     avgHealth: number;
     totalEnergy: number;
-    activeAlarms: number;
   };
   equipment: Equipment[];
   workOrders: WorkOrder[];
-  alarms: Alarm[];
   readings: Reading[];
   appointments: ServiceAppointment[];
   updatedAt: string;
@@ -165,11 +153,10 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const navItems = [
+  { label: "Gallery", href: "#gallery", icon: Images },
   { label: "Overview", href: "#overview", icon: LayoutDashboard },
   { label: "Schedule", href: "#schedule", icon: CalendarDays },
-  { label: "Equipment", href: "#equipment", icon: AirVent },
   { label: "Work orders", href: "#work-orders", icon: ClipboardList },
-  { label: "Active alarms", href: "#alarms", icon: BellRing },
   { label: "HVAC Tools", href: "/tools", icon: Wrench },
 ];
 
@@ -209,12 +196,11 @@ function DashboardSkeleton() {
   return (
     <div className="dashboard-content" aria-label="Loading dashboard">
       <div className="kpi-grid">
-        {[0, 1, 2, 3].map((item) => (
+        {[0, 1, 2].map((item) => (
           <Skeleton className="dashboard-skeleton h-[142px] rounded-none" key={item} />
         ))}
       </div>
       <div className="primary-grid">
-        <Skeleton className="dashboard-skeleton h-[390px] rounded-none" />
         <Skeleton className="dashboard-skeleton h-[390px] rounded-none" />
       </div>
       <Skeleton className="dashboard-skeleton h-[410px] rounded-none" />
@@ -239,9 +225,6 @@ export default function Home() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [equipmentId, setEquipmentId] = useState("");
-  const [equipmentQuery, setEquipmentQuery] = useState<string>(defaultEquipmentView.query);
-  const [equipmentStatusFilter, setEquipmentStatusFilter] = useState<string>(defaultEquipmentView.status);
-  const [equipmentSort, setEquipmentSort] = useState<string>(defaultEquipmentView.sort);
   const [priority, setPriority] = useState("Medium");
   const [hideCompletedOrders, setHideCompletedOrders] = useState(false);
   const [workOrderPriorityFilter, setWorkOrderPriorityFilter] = useState("All");
@@ -387,11 +370,6 @@ export default function Home() {
     }
   };
 
-  const activeAlarms = useMemo(
-    () => data?.alarms.filter((alarm) => alarm.status === "Active") ?? [],
-    [data],
-  );
-
   const visibleWorkOrders = useMemo(
     () => (data?.workOrders.filter((order) =>
       (!hideCompletedOrders || order.status !== "Completed") &&
@@ -399,19 +377,6 @@ export default function Home() {
     ) ?? [])
       .sort((a, b) => (a.dueDate ?? "9999-12-31").localeCompare(b.dueDate ?? "9999-12-31")),
     [data, hideCompletedOrders, workOrderPriorityFilter],
-  );
-
-  const visibleEquipment = useMemo(
-    () => {
-      const equipment = [...filterEquipment(data?.equipment ?? [], equipmentQuery, equipmentStatusFilter)];
-      if (equipmentSort === "name") equipment.sort((a, b) => a.name.localeCompare(b.name));
-      if (equipmentSort === "runtime") equipment.sort((a, b) => b.runtimeHours - a.runtimeHours);
-      if (equipmentSort === "health") equipment.sort((a, b) => a.healthScore - b.healthScore);
-      if (equipmentSort === "service") equipment.sort((a, b) =>
-        (a.lastService || "9999-12-31").localeCompare(b.lastService || "9999-12-31"));
-      return equipment;
-    },
-    [data, equipmentQuery, equipmentStatusFilter, equipmentSort],
   );
 
   const appointmentDates = useMemo(
@@ -443,8 +408,8 @@ export default function Home() {
             </a>
 
             <nav className="desktop-navbar" aria-label="Dashboard navigation">
-              {navItems.map(({ label, href }, index) => (
-                <a className={index === 0 ? "active" : ""} href={href} key={label}>{label}</a>
+              {navItems.map(({ label, href }) => (
+                <a className={href === "#gallery" ? "active" : ""} href={href} key={label}>{label}</a>
               ))}
             </nav>
 
@@ -573,6 +538,7 @@ export default function Home() {
           {loading ? "Loading dashboard." : refreshing ? "Refreshing dashboard." : data && !error ? "Dashboard updated." : ""}
         </span>
         <div id="dashboard-content" tabIndex={-1}>
+          <div id="gallery" className="dashboard-content pb-0!"><EquipmentGallery /></div>
         {loading ? (
           <DashboardSkeleton />
         ) : error ? (
@@ -588,7 +554,7 @@ export default function Home() {
               <div>
                 <span className="page-eyebrow">Operations overview</span>
                 <h1>Good afternoon, AJ.</h1>
-                <p>Monitor equipment health, resolve alarms, and manage service work from one place.</p>
+                <p>Review performance, schedule service visits, and manage work orders.</p>
               </div>
               <div className="last-updated">
                 <Activity />
@@ -606,11 +572,6 @@ export default function Home() {
                 <div className="kpi-icon green"><Gauge /></div>
                 <div className="kpi-label"><span>Average health</span><strong>{data.summary.avgHealth}<em>%</em></strong></div>
                 <small>Across all connected assets</small>
-              </article>
-              <article className="kpi-card">
-                <div className="kpi-icon red"><BellRing /></div>
-                <div className="kpi-label"><span>Active alarms</span><strong>{data.summary.activeAlarms}</strong></div>
-                <small>{activeAlarms.filter((alarm) => alarm.severity === "Critical").length} critical condition</small>
               </article>
               <article className="kpi-card">
                 <div className="kpi-icon amber"><Zap /></div>
@@ -635,43 +596,6 @@ export default function Home() {
                     <Line type="monotone" dataKey="supplyTemp" stroke="var(--color-supplyTemp)" strokeWidth={2.2} dot={false} />
                   </LineChart>
                 </ChartContainer>
-              </section>
-
-              <section className="dashboard-card alarm-card" id="alarms">
-                <div className="card-heading">
-                  <div><span>Needs attention</span><h2>Active alarms</h2></div>
-                  <strong className="record-count">{activeAlarms.length}</strong>
-                </div>
-                <div className="alarm-list">
-                  {activeAlarms.length ? activeAlarms.map((alarm) => (
-                    <article className="alarm-item" key={alarm.id}>
-                      <div className={`severity-marker severity-${alarm.severity.toLowerCase()}`}><AlertTriangle /></div>
-                      <div className="alarm-copy">
-                        <div><strong>{alarm.equipmentName}</strong><span className={statusClass(alarm.severity)}>{alarm.severity}</span></div>
-                        <p>{alarm.message}</p>
-                        <small>{alarm.code} · Active</small>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="ack-button"
-                        aria-label={`Acknowledge ${alarm.code} for ${alarm.equipmentName}`}
-                        disabled={saving}
-                        onClick={() => void mutate({ action: "acknowledge_alarm", id: alarm.id }, `${alarm.code} acknowledged`)}
-                      >
-                        Acknowledge
-                      </Button>
-                    </article>
-                  )) : (
-                    <Empty className="compact-empty">
-                      <EmptyHeader>
-                        <EmptyMedia variant="icon"><CheckCircle2 /></EmptyMedia>
-                        <EmptyTitle>No active alarms</EmptyTitle>
-                        <EmptyDescription>Every monitored condition is currently normal.</EmptyDescription>
-                      </EmptyHeader>
-                    </Empty>
-                  )}
-                </div>
               </section>
             </div>
 
@@ -775,125 +699,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </section>
-
-            <section className="dashboard-card table-card" id="equipment">
-              <div className="card-heading table-heading">
-                <div><span>Asset registry</span><h2>Equipment status</h2></div>
-                <strong className="record-count" role="status" aria-live="polite">
-                  {equipmentQuery.trim() || equipmentStatusFilter !== "All" ? `${visibleEquipment.length} of ${data.equipment.length} assets` : `${data.equipment.length} assets`}
-                </strong>
-              </div>
-              {data.equipment.length > 0 && (
-                <div className="flex flex-wrap items-end gap-3 border-b px-5 py-4">
-                  <label className="flex min-w-0 flex-1 flex-col gap-2 text-sm" htmlFor="equipment-search">
-                    Search equipment
-                    <Input
-                      id="equipment-search"
-                      type="search"
-                      value={equipmentQuery}
-                      onChange={(event) => setEquipmentQuery(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
-                          event.preventDefault();
-                          setEquipmentQuery("");
-                        }
-                      }}
-                      aria-describedby="equipment-search-hint"
-                      placeholder="Name, type, or location"
-                      autoComplete="off"
-                    />
-                    <span id="equipment-search-hint" className="text-sm text-muted-foreground">Press Escape to clear your search.</span>
-                  </label>
-                  <div className="flex flex-col gap-2 text-sm">
-                    <span id="equipment-status-filter-label">Filter by status</span>
-                    <Select value={equipmentStatusFilter} onValueChange={setEquipmentStatusFilter}>
-                      <SelectTrigger className="w-40" aria-labelledby="equipment-status-filter-label"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="All">All statuses</SelectItem>
-                        <SelectItem value="Online">Online</SelectItem>
-                        <SelectItem value="Service">Service</SelectItem>
-                        <SelectItem value="Offline">Offline</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="flex flex-col gap-2 text-sm">
-                    <span id="equipment-sort-label">Sort equipment</span>
-                    <Select value={equipmentSort} onValueChange={setEquipmentSort}>
-                      <SelectTrigger className="w-56" aria-labelledby="equipment-sort-label"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="default">Default order</SelectItem>
-                        <SelectItem value="name">Name (A–Z)</SelectItem>
-                        <SelectItem value="runtime">Runtime (highest first)</SelectItem>
-                        <SelectItem value="health">Health (lowest first)</SelectItem>
-                        <SelectItem value="service">Service (oldest first)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  {isEquipmentViewCustomized(equipmentQuery, equipmentStatusFilter, equipmentSort) && (
-                    <Button type="button" variant="outline" onClick={() => {
-                      setEquipmentQuery(defaultEquipmentView.query);
-                      setEquipmentStatusFilter(defaultEquipmentView.status);
-                      setEquipmentSort(defaultEquipmentView.sort);
-                    }}>Reset equipment view</Button>
-                  )}
-                </div>
-              )}
-              {visibleEquipment.length ? (
-                <Table className="operations-table">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Equipment</TableHead>
-                      <TableHead>Location</TableHead>
-                      <TableHead>Last service</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Health</TableHead>
-                      <TableHead>Zone / Supply</TableHead>
-                      <TableHead>Static</TableHead>
-                      <TableHead>Load</TableHead>
-                      <TableHead>Runtime (hours)</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {visibleEquipment.map((item) => (
-                      <TableRow key={item.id}>
-                        <TableCell>
-                          <div className="equipment-name"><span><AirVent /></span><div><strong>{item.name}</strong><small>{item.type}</small></div></div>
-                        </TableCell>
-                        <TableCell>{item.location}</TableCell>
-                        <TableCell>
-                          {item.lastService ? (
-                            <time dateTime={item.lastService}>{formatDueDate(item.lastService)}</time>
-                          ) : "Not recorded"}
-                        </TableCell>
-                        <TableCell>
-                          <Select
-                            value={item.status}
-                            disabled={saving}
-                            onValueChange={(status) => void mutate({ action: "update_equipment_status", id: item.id, status }, `${item.name} status updated`)}
-                          >
-                            <SelectTrigger className={`status-select ${statusClass(item.status)}`} aria-label={`Equipment status for ${item.name}`}><SelectValue /></SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="Online">Online</SelectItem>
-                              <SelectItem value="Service">Service</SelectItem>
-                              <SelectItem value="Offline">Offline</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </TableCell>
-                        <TableCell><div className="health-cell"><span><i style={{ width: `${item.healthScore}%` }} /></span><strong>{item.healthScore}%</strong></div></TableCell>
-                        <TableCell><div className="temperature-cell"><strong>{item.zoneTemp}°</strong><span>/</span><strong>{item.supplyTemp}°F</strong></div></TableCell>
-                        <TableCell>{item.staticPressure} in.</TableCell>
-                        <TableCell><strong>{item.energyKw} kW</strong></TableCell>
-                        <TableCell>{item.runtimeHours.toLocaleString("en-US")}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              ) : data.equipment.length ? (
-                <Empty><EmptyHeader><EmptyMedia variant="icon"><AirVent /></EmptyMedia><EmptyTitle>No matching equipment</EmptyTitle><EmptyDescription>Try another search or status, or clear the filters to show all equipment.</EmptyDescription></EmptyHeader></Empty>
-              ) : (
-                <Empty><EmptyHeader><EmptyMedia variant="icon"><AirVent /></EmptyMedia><EmptyTitle>No equipment found</EmptyTitle><EmptyDescription>Add equipment records to begin monitoring.</EmptyDescription></EmptyHeader></Empty>
-              )}
             </section>
 
             <section className="dashboard-card table-card" id="work-orders">

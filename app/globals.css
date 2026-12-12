@@ -339,7 +339,7 @@ button, input, textarea { font: inherit; }
   margin-inline: auto;
   padding: 34px 32px 24px;
 }
-#overview, #schedule, #equipment, #work-orders, #alarms { scroll-margin-top: 96px; }
+#overview, #schedule, #gallery, #work-orders { scroll-margin-top: 96px; }
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
 .page-eyebrow { display: block; margin-bottom: 9px; color: #065f46; font-size: 9px; font-weight: 850; letter-spacing: 0.18em; text-transform: uppercase; }
 .page-heading h1 { margin: 0; color: #262d35; font-size: clamp(2rem, 3vw, 3.15rem); line-height: 1; letter-spacing: -0.045em; }
@@ -349,7 +349,7 @@ button, input, textarea { font: inherit; }
 .last-updated > span { display: flex; flex-direction: column; gap: 3px; color: #64748b; font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; }
 .last-updated strong { color: #43546e; font-size: 10px; letter-spacing: 0; text-transform: none; }
 
-.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
 .kpi-card {
   position: relative;
   min-height: 142px;
@@ -370,7 +370,7 @@ button, input, textarea { font: inherit; }
 .kpi-label em { color: #52637a; font-size: 12px; font-style: normal; }
 .kpi-card small { position: absolute; left: 21px; bottom: 18px; color: #64748b; font-size: 9px; }
 
-.primary-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(340px, .75fr); gap: 14px; margin-bottom: 14px; }
+.primary-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
 .dashboard-card { border: 1px solid #dce4ef; background: #fff; }
 .card-heading { min-height: 76px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e3eaf4; }
 .card-heading > div:first-child { display: flex; flex-direction: column; gap: 6px; }
@@ -712,7 +712,6 @@ html.dark [data-chart] .recharts-text { fill: #a6b6ce; }
   .navbar-inner { gap: 20px; }
   .desktop-navbar a { padding-inline: 11px; }
   .main-navbar .sync-label { display: none; }
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .primary-grid { grid-template-columns: 1fr; }
   .schedule-layout { grid-template-columns: 1fr; }
   .calendar-panel { border-right: 0; border-bottom: 1px solid var(--border); }

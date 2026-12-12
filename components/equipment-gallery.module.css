@@ -1,0 +1,35 @@
+.gallery { display:grid; gap:1.125rem; }
+.gallery header { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.gallery h1 { font-size:clamp(2rem, 3vw, 3rem); line-height:1.1; letter-spacing:-.045em; font-weight:750; }
+.gallery label { position:relative; max-width:100%; }
+.gallery select { appearance:none; width:100%; color:var(--foreground); background:var(--card); border:1px solid var(--border); padding:.7rem 2.75rem .7rem 1rem; cursor:pointer; }
+.gallery label svg { position:absolute; right:.85rem; top:50%; translate:0 -50%; pointer-events:none; width:1.1rem; }
+.banner { display:grid; grid-template-columns:40% 60%; color:white; overflow:hidden; }
+.banner:nth-of-type(even) { grid-template-columns:60% 40%; }
+.banner:nth-of-type(even) .viewport { order:-1; }
+.copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(1.5rem,3vw,3.75rem); position:relative; background:linear-gradient(115deg, #0002, transparent 65%); }
+.copy h2 { font-size:clamp(1.75rem,3.1vw,3.5rem); font-weight:750; line-height:1.04; letter-spacing:-.04em; text-wrap:balance; }
+.copy p { margin:.8rem 0 1.5rem; font-size:1.0625rem; min-height:3em; line-height:1.5; }
+.controls { display:flex; align-items:center; gap:.6rem; font-size:.9375rem; font-variant-numeric:tabular-nums; }
+.controls button { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid #ffffff80; border-radius:50%; cursor:pointer; }
+.controls button:hover { background:white; color:#182c34; }
+.controls svg { width:1.2rem; height:1.2rem; }
+.controls button:focus-visible { outline:3px solid white; outline-offset:3px; }
+.viewport { overflow:hidden; background:white; min-width:0; }
+.track { display:flex; touch-action:pan-y pinch-zoom; height:100%; }
+.track button { flex:0 0 100%; min-width:0; cursor:zoom-in; overflow:hidden; position:relative; min-height:clamp(20rem,29vw,29rem); }
+.track img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:1rem; }
+.track .fill { padding:0; object-fit:cover; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .track img { transition:transform .45s ease; }
+  .track button:hover img { transform:scale(1.035); }
+}
+@media (max-width:850px) {
+  .banner, .banner:nth-of-type(even) { grid-template-columns:minmax(0,1fr); }
+  .viewport { order:-1; }
+  .track button { min-height:clamp(13rem,54vw,23rem); }
+  .copy { padding:1.25rem; }
+  .copy p { margin:.5rem 0 1rem; min-height:0; }
+  .controls { gap:.45rem; }
+  .gallery label { width:100%; }
+}
