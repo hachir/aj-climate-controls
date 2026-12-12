@@ -109,16 +109,13 @@ test("light and dark palettes keep core text and action colors readable", async 
   }
 });
 
-test("dashboard charts and help reuse the palette and logo colors stay coordinated", async () => {
-  const page = await readFile(path.join(root, "app/page.tsx"), "utf8");
+test("help reuses the palette and the logo mark matches the favicon", async () => {
   const chat = await readFile(path.join(root, "components/help-chat.module.css"), "utf8");
   const logo = await readFile(path.join(root, "public/logo-mark.svg"), "utf8");
   const favicon = await readFile(path.join(root, "public/favicon.svg"), "utf8");
-  assert.match(page, /color: "var\(--primary\)"/);
-  assert.match(page, /color: "var\(--chart-supply\)"/);
   assert.match(chat, /background: var\(--primary\)/);
   assert.match(chat, /color: var\(--primary-foreground\)/);
   assert.equal(logo, favicon);
-  assert.match(logo, /aj-emerald/);
-  assert.doesNotMatch(logo, /#E8751A|aj-orange/i);
+  assert.match(logo, /aj-safety/);
+  assert.match(logo, /#F26A1B/);
 });

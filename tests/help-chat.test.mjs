@@ -66,22 +66,21 @@ test("calculator links work from any page and all tool destinations exist", asyn
   assert.ok(reply.links.every((link) => !link.href.startsWith("#")));
 });
 
-test("dashboard guidance points to real sections without claiming to change records", async () => {
-  const dashboard = await readFile(`${root}/app/page.tsx`, "utf8");
-  for (const query of ["work order", "schedule visit", "find equipment", "acknowledge alarm"]) {
+test("site guidance points to real homepage sections without claiming to send requests", async () => {
+  const page = await readFile(`${root}/app/page.tsx`, "utf8");
+  for (const query of ["request service", "What services do you offer?", "about the company", "equipment photos"]) {
     const reply = getHelpReply(query);
-    assert.ok(dashboard.includes(`id="${reply.links[0].href.split("#")[1]}"`));
+    const id = reply.links[0].href.split("#")[1];
+    assert.ok(id && page.includes(`id="${id}"`), query);
   }
-  assert.match(getHelpReply("work order").text, /does not create or change/);
-  assert.match(getHelpReply("Where are my saved work orders?").text, /Work orders table/);
-  assert.match(getHelpReply("schedule visit").text, /does not send a booking request/);
-  assert.match(getHelpReply("find equipment").text, /does not operate/);
-  assert.match(getHelpReply("acknowledge alarm").text, /does not fix/);
+  assert.match(getHelpReply("I need a quote").text, /does not send or book/);
+  assert.equal(getHelpReply("where are you located?").links[0].href.startsWith("https://maps.google.com/"), true);
+  assert.match(getHelpReply("what's your phone number").text, /\(801\) 746-2828/);
 });
 
 test("support uses the user's email and never claims a message was sent", () => {
-  assert.equal(SUPPORT_EMAIL, "hs22hs@yahoo.com");
-  assert.equal(SUPPORT_EMAIL_HREF, "mailto:hs22hs@yahoo.com");
+  assert.equal(SUPPORT_EMAIL, "aj@emeutah.com");
+  assert.equal(SUPPORT_EMAIL_HREF, "mailto:aj@emeutah.com");
   const reply = getHelpReply("Contact support");
   assert.equal(reply.links[0].href, SUPPORT_EMAIL_HREF);
   assert.match(reply.text, /no message is sent/);
@@ -112,7 +111,7 @@ test("unknown questions fall back instead of inventing answers or links", () => 
   for (const query of ["purple elephants", "<script>alert('x')</script>", "https://untrusted.invalid"]) {
     const reply = getHelpReply(query);
     assert.match(reply.text, /don't have a prepared answer/);
-    assert.deepEqual(reply.links.map((link) => link.href), ["/tools", SUPPORT_EMAIL_HREF]);
+    assert.deepEqual(reply.links.map((link) => link.href), ["/#request", "/tools", SUPPORT_EMAIL_HREF]);
   }
   assert.match(getHelpReply("boiler flow").text, /have not diagnosed/);
 });
@@ -148,9 +147,9 @@ test("chat stays client-side, escapes messages as text, and is mounted globally"
   assert.match(layout, /<HelpChat\s*\/>/);
 });
 
-test("footer and help share one verified contact address", async () => {
-  const dashboard = await readFile(`${root}/app/page.tsx`, "utf8");
-  assert.match(dashboard, /href=\{SUPPORT_EMAIL_HREF\}/);
-  assert.match(dashboard, /<strong>\{SUPPORT_EMAIL\}<\/strong>/);
-  assert.doesNotMatch(dashboard, /service@ajclimatecontrols\.example|ha1991@yahoo\.com/);
+test("homepage and help share one verified contact address", async () => {
+  const page = await readFile(`${root}/app/page.tsx`, "utf8");
+  assert.match(page, /href=\{SUPPORT_EMAIL_HREF\}/);
+  assert.match(page, />\{SUPPORT_EMAIL\}</);
+  assert.doesNotMatch(page, /service@ajclimatecontrols\.example|ha1991@yahoo\.com|555-0148/);
 });

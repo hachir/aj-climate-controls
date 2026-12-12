@@ -57,7 +57,7 @@
   color: #fff;
 }
 .heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.heading > svg { color: #a7f3d0; flex-shrink: 0; }
+.heading > svg { color: #fdba74; flex-shrink: 0; }
 .title { margin: 0 0 5px; font-size: 17px; line-height: 1.2; }
 .subtitle { display: block; font-size: 11px; color: #b8c7dd; }
 .controls { display: flex; flex-shrink: 0; }

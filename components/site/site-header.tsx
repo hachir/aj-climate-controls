@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { company } from "@/lib/site-content";
+import styles from "./site.module.css";
+
+const links = [
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/#about" },
+  { label: "Equipment", href: "/#equipment" },
+  { label: "Field tools", href: "/tools" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.headerInner}>
+        <a className={styles.brand} href="/" aria-label="AJ EME home">
+          <img src="/logo-mark.svg" alt="" width="40" height="40" />
+          <span>
+            <strong>{company.name}</strong>
+            <small>{company.tagline}</small>
+          </span>
+        </a>
+
+        <nav className={styles.nav} aria-label="Main">
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+
+        <div className={styles.headerActions}>
+          <a className={styles.headerPhone} href={company.phoneHref}>
+            <Phone aria-hidden="true" />
+            {company.phone}
+          </a>
+          <a className={styles.buttonPrimary} href="/#request">Request service</a>
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      <nav id="site-menu" className={styles.mobileMenu} data-open={open} aria-label="Mobile">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+        ))}
+        <a href={company.phoneHref} onClick={() => setOpen(false)}>
+          Call {company.phone}
+        </a>
+        <a className={styles.buttonPrimary} href="/#request" onClick={() => setOpen(false)}>
+          Request service
+        </a>
+      </nav>
+    </header>
+  );
+}

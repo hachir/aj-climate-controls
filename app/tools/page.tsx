@@ -13,11 +13,11 @@ export default function ToolsPage() {
     <main className="dashboard-app">
       <header className="main-navbar">
         <div className="navbar-inner hvac-navbar">
-          <Link className="dashboard-brand" href="/" aria-label="AJ EME dashboard">
+          <Link className="dashboard-brand" href="/" aria-label="AJ EME home">
             <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-            <div><strong>AJ EME</strong><small>Operations Dashboard</small></div>
+            <div><strong>AJ EME</strong><small>HVAC controls &amp; building automation</small></div>
           </Link>
-          <Link className="hvac-back-link" href="/"><ArrowLeft aria-hidden="true" /><span>Back to dashboard</span></Link>
+          <Link className="hvac-back-link" href="/"><ArrowLeft aria-hidden="true" /><span>Back to home</span></Link>
         </div>
       </header>
       <div className="dashboard-content hvac-page">

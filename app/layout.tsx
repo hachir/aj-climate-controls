@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HelpChat } from "@/components/help-chat";
+import "@fontsource-variable/archivo/standard.css";
 import "./globals.css";
 
 const themeScript = `
@@ -7,8 +8,7 @@ const themeScript = `
     try {
       var savedTheme = null;
       try { savedTheme = localStorage.getItem("aj-theme"); } catch (error) {}
-      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var useDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      var useDark = savedTheme ? savedTheme === "dark" : true;
       document.documentElement.classList.toggle("dark", useDark);
       document.documentElement.style.colorScheme = useDark ? "dark" : "light";
     } catch (error) {}
@@ -16,9 +16,9 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  title: "AJ EME | Operations Dashboard",
+  title: "AJ EME | HVAC Controls & Building Automation in Utah",
   description:
-    "A data-driven HVAC operations dashboard for equipment health, alarms, service work, and building performance.",
+    "AJ EME installs, programs and commissions building automation, VFDs and BACnet networks for commercial buildings across the Wasatch Front. Request service online.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

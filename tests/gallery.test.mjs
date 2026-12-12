@@ -2,11 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 
-test("dashboard replaces retired panels while keeping service workflows", () => {
+test("customer homepage has its sections and no operations dashboard", () => {
   const page = readFileSync("app/page.tsx", "utf8");
-  assert.ok(!/Active alarms|Equipment status|#alarms|#equipment|id="(equipment|alarms)"/i.test(page));
-  for (const id of ["gallery", "schedule", "work-orders"]) assert.ok(page.includes('id="' + id + '"'));
-  assert.ok(page.includes("Work order equipment") && page.includes("Service visit equipment"));
+  for (const id of ["services", "about", "equipment", "request", "contact"]) assert.ok(page.includes('id="' + id + '"'), id);
+  assert.ok(!/work-orders|Work order|Active alarms|api\/dashboard/i.test(page));
 });
 
 test("gallery includes each local image once across ten categories", async () => {

@@ -97,3 +97,21 @@ export const appMeta = sqliteTable("app_meta", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),
 });
+
+export const serviceRequests = sqliteTable(
+  "service_requests",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    name: text("name").notNull(),
+    company: text("company").notNull().default(""),
+    email: text("email").notNull(),
+    phone: text("phone").notNull().default(""),
+    location: text("location").notNull(),
+    service: text("service").notNull(),
+    urgency: text("urgency").notNull(),
+    message: text("message").notNull(),
+    status: text("status").notNull().default("New"),
+    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => [index("service_requests_created_idx").on(table.createdAt)],
+);

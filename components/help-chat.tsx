@@ -106,7 +106,7 @@ export function HelpChat() {
           <form onSubmit={submit} className={styles.form}>
             <label htmlFor="help-chat-message">Your question</label>
             <div className={styles.composer}>
-              <input ref={input} id="help-chat-message" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Try: boiler flow or work orders" maxLength={HELP_MESSAGE_LIMIT} autoComplete="off" aria-describedby="help-chat-privacy help-chat-limit" />
+              <input ref={input} id="help-chat-message" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Try: request service or BACnet" maxLength={HELP_MESSAGE_LIMIT} autoComplete="off" aria-describedby="help-chat-privacy help-chat-limit" />
               <button type="submit" className={styles.send} disabled={!draft.trim()} aria-label="Send message"><Send size={19} aria-hidden="true" /></button>
             </div>
             <span id="help-chat-limit" className={styles.limit}>{draft.length}/{HELP_MESSAGE_LIMIT}</span>

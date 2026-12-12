@@ -1,4 +1,5 @@
 import { toolDirectory, toolSearchWords } from "./tool-directory";
+import { company, services } from "./site-content";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "./support";
 
 export type HelpLink = { label: string; href: string };
@@ -6,17 +7,19 @@ export type HelpReply = { text: string; links: HelpLink[] };
 
 export const HELP_MESSAGE_LIMIT = 300;
 export const helpTopics = [
+  "Request service",
+  "What services do you offer?",
   "Find an HVAC tool",
-  "Create a work order",
-  "Schedule a service visit",
-  "Contact support",
+  "Contact AJ EME",
 ] as const;
 
 const allTools: HelpLink = { label: "Browse all HVAC tools", href: "/tools" };
 const contact: HelpLink = { label: `Email ${SUPPORT_EMAIL}`, href: SUPPORT_EMAIL_HREF };
+const call: HelpLink = { label: `Call ${company.phone}`, href: company.phoneHref };
+const request: HelpLink = { label: "Open the request form", href: "/#request" };
 
 export const helpWelcome: HelpReply = {
-  text: "Hi! I can help you find an HVAC tool, use the dashboard, or contact support. Choose a topic below or type a short question in English.",
+  text: "Hi! I can help you request service, learn what AJ EME does, find a field tool, or contact us. Choose a topic below or type a short question in English.",
   links: [],
 };
 
@@ -72,46 +75,40 @@ export function getHelpReply(message: string): HelpReply {
       links: [contact],
     };
   }
-  if (/\b(email|support|reach|person|contact us|contact aj)\b/.test(query) || query === "contact") {
+  if (/\b(email|support|reach|person|phone|call you|call us|contact us|contact aj)\b/.test(query) || query === "contact") {
     return {
-      text: `For help from AJ EME, email ${SUPPORT_EMAIL}. Describe the page or tool and the issue, without passwords or sensitive site details. This opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
-      links: [contact],
+      text: `Call AJ EME at ${company.phone} or email ${SUPPORT_EMAIL}. Describe the building and the issue, without passwords or sensitive site details. The email link opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
+      links: [contact, call],
     };
   }
-  if (/\b(work orders?|maintenance tasks?|priority)\b/.test(query)) {
+  if (/\b(request|quote|estimate|bid|book|booking|schedule|appointment|service call|site visit|repair|hire)\b/.test(query)) {
     return {
-      text: "On the dashboard, select New work order or Add work order. Enter a work description, select equipment and a priority, then choose Save work order. Use the Work orders table to update its status, filter by priority, or hide completed orders. This chat does not create or change records.",
-      links: [{ label: "Go to work orders", href: "/#work-orders" }],
+      text: "Use the Request service form on the homepage. Describe the equipment and what it is doing, and AJ EME replies by email to plan the next step. This chat does not send or book requests.",
+      links: [request, call],
     };
   }
-  if (/\bcancell?ed (?:service )?(?:visits?|appointments?)\b/.test(query)) {
+  if (/\b(services?|offer|what do you do|what does aj|work do you|capabilit\w*)\b/.test(query)) {
     return {
-      text: "In the Appointment calendar, select a date and check Hide cancelled visits to show only visits that are not cancelled. Uncheck it to show cancelled visits again. This filter does not delete or change any visits.",
-      links: [{ label: "Open the service calendar", href: "/#schedule" }],
+      text: `AJ EME works on ${services.map((service) => service.title.toLowerCase()).join(", ")}.`,
+      links: [{ label: "See services", href: "/#services" }, request],
     };
   }
-  if (/\b(schedule|scheduling|appointment|appointments|calendar|service visit)\b/.test(query)) {
+  if (/\b(where are you|where is aj|location|located|address|office|service area|areas you serve|ogden|west haven|salt lake|utah)\b/.test(query)) {
     return {
-      text: "Open the Appointment calendar and select Schedule visit. Choose the equipment, date, start and end times, then save the visit. The end time must be later than the start time on the same day. Creating a calendar record does not send a booking request to a technician.",
-      links: [{ label: "Open the service calendar", href: "/#schedule" }],
+      text: `AJ EME is at ${company.address} and works across ${company.serviceArea}.`,
+      links: [{ label: "Open in Maps", href: company.mapHref }, request],
     };
   }
-  if (/\b(gallery|equipment gallery|equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
+  if (/\b(about|company|story|who are you|owner)\b/.test(query)) {
     return {
-      text: "Open Gallery and choose a category to browse HVAC photos. Select a photo to enlarge it. This gallery does not operate equipment or show live equipment status.",
-      links: [{ label: "View gallery", href: "/#gallery" }],
+      text: "Read about AJ EME and how we work with developers, builders, building owners and property managers.",
+      links: [{ label: "About AJ EME", href: "/#about" }],
     };
   }
-  if (!/\bfire\b/.test(query) && /\b(alarms?|acknowledge|acknowledging)\b/.test(query)) {
+  if (/\b(gallery|photos?|pictures?|equipment)\b/.test(query)) {
     return {
-      text: "This dashboard no longer displays alarms. This chat does not fix faults or acknowledge alarms. Follow your site's approved response procedures.",
-      links: [{ label: "Service schedule", href: "/#schedule" }],
-    };
-  }
-  if (/\b(dark|light|theme)\b/.test(query)) {
-    return {
-      text: "On the dashboard, use the sun or moon button to switch between light and dark mode. On smaller screens, open the navigation menu for the theme button. Your choice is saved in this browser when browser storage is available.",
-      links: [{ label: "Open the dashboard", href: "/" }],
+      text: "Browse photos of the controllers, drives, actuators and equipment AJ EME works on. Choose a category to filter, and select a photo to enlarge it.",
+      links: [{ label: "View equipment", href: "/#equipment" }],
     };
   }
   if (/^(find an hvac tool|hvac tools?|tools?|help|hello|hi)$/.test(query)) {
@@ -126,7 +123,7 @@ export function getHelpReply(message: string): HelpReply {
     };
   }
   return {
-    text: "I don't have a prepared answer for that. I can help you find HVAC tools, use work orders or the calendar, and contact support. Try a topic below or email AJ EME.",
-    links: [allTools, contact],
+    text: "I don't have a prepared answer for that. I can help you request service, find a field tool, or contact AJ EME. Try a topic below or email us.",
+    links: [request, allTools, contact],
   };
 }

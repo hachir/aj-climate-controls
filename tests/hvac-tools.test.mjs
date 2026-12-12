@@ -82,7 +82,7 @@ test("tool page renders without dashboard data and begins with empty results", a
   const { default: ToolsPage } = await vite.ssrLoadModule("/app/tools/page.tsx");
   const html = renderToStaticMarkup(React.createElement(ToolsPage));
   assert.match(html, /HVAC tools/);
-  assert.match(html, /Back to dashboard/);
+  assert.match(html, /Back to home/);
   assert.equal((html.match(/aria-pressed="true"/g) ?? []).length, 1);
   assert.equal((html.match(/aria-controls="hvac-panel-/g) ?? []).length, 5);
   assert.match(html, /Enter valid readings to see the result/);

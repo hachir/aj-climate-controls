@@ -1,28 +1,35 @@
 # AJ EME
 
-A data-driven HVAC operations dashboard built with Vinext, React, TypeScript, Cloudflare D1, and Drizzle.
+Customer website for AJ EME, an HVAC controls and building automation company in
+West Haven, Utah. Built with Vinext, React, TypeScript, Cloudflare D1 and Drizzle.
 
 ## Features
 
-- Persistent equipment, work order, alarm, and trend data
-- Live operations KPIs and HVAC performance chart
-- Create and update maintenance work orders
-- Schedule service visits in a persistent monthly calendar and update appointment status
-- Update equipment operating status
-- Acknowledge active alarms
-- Professional orange and charcoal interface
-- Fixed desktop navigation bar with a slide-out mobile menu
-- Persistent light and dark display modes with system preference detection
-- Full responsive company footer with contact, service area, hours, and quick links
-- Original scalable AJ EME logo, compact mark, and matching favicon
-- Responsive desktop, tablet, and mobile layouts
-- English Chat for Help on every page, with tool suggestions, dashboard guidance, and email support
+- Homepage with services, how a job runs, company story, equipment photos and field tools
+- Service request form that saves each request to the `service_requests` table in D1
+  and gives the customer a reference number (AJE-0001) and an email-copy link
+- Free HVAC field tools and calculators for technicians under `/tools`
+- Dark steel and safety-orange design using the Archivo variable font
+- Responsive desktop, tablet and mobile layouts with a mobile menu
+- English Chat for Help on every page, with request, service, contact and tool guidance
+
+Company details and copy live in `lib/site-content.ts`. Request validation is shared by
+the form and the API in `lib/service-request.ts`.
+
+### Reading service requests
+
+Requests are stored in D1. To list the newest ones:
+
+```bash
+npx wrangler d1 execute aj-climate-controls-db --remote \
+  --command "SELECT id, created_at, name, email, phone, service, urgency, location, message FROM service_requests ORDER BY id DESC LIMIT 20"
+```
 
 ## Chat for Help
 
 The floating **Chat for Help** button opens a keyboard-accessible guided helper.
-It offers prewritten English answers, links to existing HVAC tools and dashboard
-sections, and a support email link to `hs22hs@yahoo.com`. It is **not AI, live
+It offers prewritten English answers, links to existing HVAC tools and homepage
+sections, and a support email link to `aj@emeutah.com`. It is **not AI, live
 support, equipment diagnostics, or an emergency service**. It does not operate
 equipment, create work orders, schedule bookings, or send email on the visitor's
 behalf. The email link opens the visitor's own mail application.
@@ -90,17 +97,18 @@ rendering, and production Worker checks.
 
 ## Database
 
-The dashboard uses the logical D1 binding `DB`. The database schema, including service appointments, is defined in `db/schema.ts`, and generated migrations are stored in `drizzle/`.
-
-The API automatically inserts a small demonstration dataset the first time the dashboard loads. All later changes are stored persistently.
+The site uses the logical D1 binding `DB`. The schema is in `db/schema.ts` and migrations are in
+`drizzle/`. The homepage writes only to `service_requests`; the older equipment, work order,
+alarm and appointment tables from the retired operations dashboard are left in place.
 
 ## Main files
 
-- `app/page.tsx` — interactive operations dashboard
-- `app/api/dashboard/route.ts` — persistent dashboard API
-- `app/globals.css` — complete visual design and responsive styles
+- `app/page.tsx` — customer homepage
+- `app/api/service-requests/route.ts` — saves service requests
+- `components/site/` — homepage header, equipment photos, request form and styles
+- `app/globals.css` — shared theme and tools page styles
 - `app/layout.tsx` — metadata and global layout
-- `db/schema.ts` — equipment, work order, alarm, and trend schema
+- `db/schema.ts` — database schema, including service requests
 - `drizzle/` — database migrations
 - `public/favicon.svg` — custom AJ brand icon
 - `public/logo.svg` — full horizontal vector logo
@@ -108,9 +116,9 @@ The API automatically inserts a small demonstration dataset the first time the d
 
 ## HVAC tools
 
-Open `/tools` from the dashboard navigation for temperature split (cooling/heating),
+Open `/tools` from the site navigation for temperature split (cooling/heating),
 superheat, subcooling, round/rectangular duct airflow, and thermal capacity conversions.
-The calculators accept manual readings and work independently of the dashboard database.
+The calculators accept manual readings and work without the database.
 Temperature and airflow unit changes convert the current readings. Each calculator has
 an explicitly loaded example and a clear action; no readings are saved.
 

@@ -3,7 +3,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { unstable_dev } from "wrangler";
 
-test("production Worker renders the dashboard and HVAC tools", async () => {
+test("production Worker renders the homepage and HVAC tools", async () => {
   // cloudflare: modules need workerd rather than Node's ESM loader.
   // Production pages do not emit development-only preview metadata.
   const worker = await unstable_dev(fileURLToPath(new URL("../dist/server/index.js", import.meta.url)), {
@@ -13,7 +13,7 @@ test("production Worker renders the dashboard and HVAC tools", async () => {
   });
   try {
     for (const [route, expected] of [
-      ["/", /AJ EME/],
+      ["/", /Request service/],
       ["/tools", /href="\/tools\/voltage-troubleshooter"/],
       ["/tools/voltage-troubleshooter", /0–10 VDC Output Troubleshooting Tool/],
       ["/tools/signal-converter", /Control Signal Converter/],
