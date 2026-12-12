@@ -54,6 +54,25 @@ Open the local address shown in the terminal.
 npm run build
 ```
 
+## Deploy to Cloudflare
+
+The site can be hosted on your own Cloudflare account with Workers Builds, so
+every push to `main` deploys automatically.
+
+1. In **Workers & Pages**, import this GitHub repository.
+2. Set the build command to `npm run build` and the deploy command to
+   `npm run deploy`.
+
+The D1 database `aj-climate-controls-db` already exists, and its id is set in
+`vite.config.ts`. Workers Builds sets `WORKERS_CI=1`, which makes the build use
+it. To use another database, set the build variables `CLOUDFLARE_D1_DATABASE_ID`
+and `CLOUDFLARE_D1_DATABASE_NAME`.
+
+`npm run deploy` applies any new migrations from `drizzle/` to the remote
+database, then deploys the Worker. A new database starts with the demonstration
+dataset. Outside Workers Builds, the build uses the placeholder database exactly
+as before, so ChatGPT Sites builds are unchanged.
+
 ## Validation
 
 ```bash
