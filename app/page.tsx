@@ -10,6 +10,7 @@ import {
   Settings2,
   Siren,
   Waves,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { EquipmentGrid } from "@/components/site/equipment-grid";
@@ -41,7 +42,9 @@ export default function HomePage() {
               building owners and property managers across the Wasatch Front.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.buttonPrimary} href="#request">Request service</a>
+              <a className={`${styles.buttonPrimary} ${styles.cta}`} href="#request">
+                <Wrench aria-hidden="true" /> Request service
+              </a>
               <a className={styles.buttonGhost} href={company.phoneHref}>
                 <Phone aria-hidden="true" /> Call {company.phone}
               </a>

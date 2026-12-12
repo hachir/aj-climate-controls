@@ -88,7 +88,7 @@
   line-height: 1.1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 200ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 .buttonPrimary svg,
 .buttonGhost svg { width: 18px; height: 18px; }
@@ -1058,6 +1058,48 @@
 
 /* Request sent: the check mark pops in. */
 .formDone > svg { animation: pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+
+/* Request service buttons: a light sweeps across and a ring pulses out every
+   few seconds, the button lifts on hover and the wrench gives a turn. */
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: ctaPulse 3.6s ease-out 1.8s infinite;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.6) 47%, transparent 66%);
+  transform: translateX(-130%);
+  animation: ctaShine 3.6s ease-in-out 1.4s infinite;
+  pointer-events: none;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  animation: none;
+}
+.cta:active { transform: translateY(0) scale(0.97); }
+.cta svg { transform-origin: 30% 70%; }
+.cta:hover svg { animation: wrenchTurn 700ms ease both; }
+
+@keyframes ctaShine {
+  0% { transform: translateX(-130%); }
+  35%, 100% { transform: translateX(130%); }
+}
+@keyframes ctaPulse {
+  0% { box-shadow: 0 0 0 0 rgba(242, 106, 27, 0.6); }
+  55%, 100% { box-shadow: 0 0 0 14px rgba(242, 106, 27, 0); }
+}
+@keyframes wrenchTurn {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-22deg); }
+  50% { transform: rotate(14deg); }
+  75% { transform: rotate(-6deg); }
+  100% { transform: rotate(0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .site *,

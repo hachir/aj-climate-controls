@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, Wrench, X } from "lucide-react";
 import { company } from "@/lib/site-content";
 import styles from "./site.module.css";
 
@@ -45,7 +45,9 @@ export function SiteHeader() {
             <Phone aria-hidden="true" />
             {company.phone}
           </a>
-          <a className={styles.buttonPrimary} href="/#request">Request service</a>
+          <a className={`${styles.buttonPrimary} ${styles.cta}`} href="/#request">
+            <Wrench aria-hidden="true" /> Request service
+          </a>
           <button
             type="button"
             className={styles.menuButton}
@@ -66,8 +68,8 @@ export function SiteHeader() {
         <a href={company.phoneHref} onClick={() => setOpen(false)}>
           Call {company.phone}
         </a>
-        <a className={styles.buttonPrimary} href="/#request" onClick={() => setOpen(false)}>
-          Request service
+        <a className={`${styles.buttonPrimary} ${styles.cta}`} href="/#request" onClick={() => setOpen(false)}>
+          <Wrench aria-hidden="true" /> Request service
         </a>
       </nav>
     </header>
