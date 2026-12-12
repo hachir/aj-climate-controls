@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Mail } from "lucide-react";
+import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { company } from "@/lib/site-content";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import {
@@ -73,6 +73,9 @@ export function ServiceRequestForm() {
         </p>
         <p>For urgent work, also call {company.phone} or email a copy of this request.</p>
         <div className={styles.formDoneActions}>
+          <a className={styles.buttonGhost} href={company.phoneHref}>
+            <Phone aria-hidden="true" /> Call {company.phone}
+          </a>
           <a className={styles.buttonPrimary} href={mailto(state.request, state.reference)}>
             <Mail aria-hidden="true" /> Email a copy
           </a>
