@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { EquipmentGrid } from "@/components/site/equipment-grid";
+import { HeroSlider } from "@/components/site/hero-slider";
 import { ServiceRequestForm } from "@/components/site/service-request-form";
 import { SiteHeader } from "@/components/site/site-header";
 import styles from "@/components/site/site.module.css";
@@ -44,15 +45,7 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <figure className={styles.heroPanel}>
-            <img
-              src="/gallery/plumbing-check.webp"
-              alt="Technician checking valves and piping in a mechanical room"
-              width="1200"
-              height="750"
-              fetchPriority="high"
-            />
-          </figure>
+          <HeroSlider />
 
           <div className={styles.rail} aria-label="What we work on">
             <div className={styles.railTrack}>

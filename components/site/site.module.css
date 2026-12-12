@@ -260,6 +260,124 @@
   border-radius: 2px;
 }
 
+/* Hero slider: photos slide sideways inside the enclosure frame. */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.slideTrack {
+  display: flex;
+  transition: transform 800ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.slide {
+  flex: 0 0 100%;
+  overflow: hidden;
+}
+.slide img {
+  transform: scale(1.08);
+  transition: transform 6s ease-out;
+}
+.slide[data-active="true"] img { transform: scale(1); }
+
+.slideCaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--orange);
+  border-radius: 2px;
+  background: rgb(22 25 28 / 0.82);
+  color: var(--label);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  backdrop-filter: blur(4px);
+}
+.slideCaption span {
+  color: var(--orange-hot);
+  font-variant-numeric: tabular-nums;
+}
+
+.slideArrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--steel-600);
+  border-radius: 50%;
+  background: rgb(22 25 28 / 0.75);
+  color: var(--label);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 200ms, background-color 200ms, border-color 200ms;
+}
+.slideArrow svg { width: 20px; height: 20px; }
+.slidePrev { left: 12px; }
+.slideNext { right: 12px; }
+.slider:hover .slideArrow,
+.slideArrow:focus-visible { opacity: 1; }
+.slideArrow:hover { border-color: var(--orange); background: var(--orange); }
+.slideArrow:focus-visible { outline: 2px solid var(--orange-hot); outline-offset: 2px; }
+
+.slideDots {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.slideDots button {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--steel-600);
+  cursor: pointer;
+}
+/* Taller hit area without changing the drawn bar. */
+.slideDots button::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}
+.slideDots button:hover { background: var(--muted); }
+.slideDots button:focus-visible { outline: 2px solid var(--orange-hot); outline-offset: 3px; }
+.slideDots span {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left;
+  animation: slideProgress linear forwards;
+}
+.heroPanel[data-paused="true"] .slideDots span {
+  animation: none;
+}
+
+@keyframes slideProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (hover: none) {
+  .slideArrow { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideTrack,
+  .slide img { transition: none; }
+  .slide img { transform: none; }
+}
+
 /* DIN rail with terminal blocks: the one moment of motion on the page. */
 .hero > * { min-width: 0; }
 
