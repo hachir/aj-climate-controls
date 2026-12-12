@@ -29,7 +29,7 @@ export function SiteHeader() {
         <a className={styles.brand} href="/" aria-label="AJ EME home">
           <img src="/logo-mark.svg" alt="" width="40" height="40" />
           <span>
-            <strong>{company.name}</strong>
+            <strong>AJ <span className={styles.brandEme}>EME</span></strong>
             <small>{company.tagline}</small>
           </span>
         </a>

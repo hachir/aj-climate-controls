@@ -192,7 +192,7 @@ export default function HomePage() {
           <div className={styles.footerBrand}>
             <img src="/logo-mark.svg" alt="" width="44" height="44" />
             <div>
-              <strong>{company.name}</strong>
+              <strong>AJ <span className={styles.brandEme}>EME</span></strong>
               <p>Plumbing, ductwork, controls and equipment installation for commercial buildings across {company.serviceArea}.</p>
             </div>
           </div>
