@@ -74,7 +74,7 @@ export function getHelpReply(message: string): HelpReply {
   }
   if (/\b(email|support|reach|person|contact us|contact aj)\b/.test(query) || query === "contact") {
     return {
-      text: `For help from AJ Climate Controls, email ${SUPPORT_EMAIL}. Describe the page or tool and the issue, without passwords or sensitive site details. This opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
+      text: `For help from AJ EME, email ${SUPPORT_EMAIL}. Describe the page or tool and the issue, without passwords or sensitive site details. This opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
       links: [contact],
     };
   }
@@ -126,7 +126,7 @@ export function getHelpReply(message: string): HelpReply {
     };
   }
   return {
-    text: "I don't have a prepared answer for that. I can help you find HVAC tools, use work orders or the calendar, and contact support. Try a topic below or email AJ Climate Controls.",
+    text: "I don't have a prepared answer for that. I can help you find HVAC tools, use work orders or the calendar, and contact support. Try a topic below or email AJ EME.",
     links: [allTools, contact],
   };
 }

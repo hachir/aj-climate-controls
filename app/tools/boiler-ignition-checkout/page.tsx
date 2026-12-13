@@ -36,9 +36,9 @@ export default function BoilerIgnitionCheckoutPage() {
 
   return <main className="dashboard-app">
     <header className="main-navbar"><div className="navbar-inner hvac-navbar">
-      <Link className="dashboard-brand" href="/" aria-label="AJ Climate Controls dashboard">
+      <Link className="dashboard-brand" href="/" aria-label="AJ EME dashboard">
         <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-        <div><strong>AJ Climate</strong><small>Operations Dashboard</small></div>
+        <div><strong>AJ EME</strong><small>Operations Dashboard</small></div>
       </Link>
       <Link className="hvac-back-link" href="/tools"><ArrowLeft aria-hidden="true" /><span>Back to tools</span></Link>
     </div></header>

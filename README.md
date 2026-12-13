@@ -1,4 +1,4 @@
-# AJ Climate Controls
+# AJ EME
 
 A data-driven HVAC operations dashboard built with Vinext, React, TypeScript, Cloudflare D1, and Drizzle.
 
@@ -14,7 +14,7 @@ A data-driven HVAC operations dashboard built with Vinext, React, TypeScript, Cl
 - Fixed desktop navigation bar with a slide-out mobile menu
 - Persistent light and dark display modes with system preference detection
 - Full responsive company footer with contact, service area, hours, and quick links
-- Original scalable AJ Climate Controls logo, compact mark, and matching favicon
+- Original scalable AJ EME logo, compact mark, and matching favicon
 - Responsive desktop, tablet, and mobile layouts
 - English Chat for Help on every page, with tool suggestions, dashboard guidance, and email support
 

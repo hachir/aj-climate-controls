@@ -16,7 +16,7 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  title: "AJ Climate Controls | Operations Dashboard",
+  title: "AJ EME | Operations Dashboard",
   description:
     "A data-driven HVAC operations dashboard for equipment health, alarms, service work, and building performance.",
   icons: {

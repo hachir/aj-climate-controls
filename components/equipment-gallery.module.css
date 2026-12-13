@@ -19,10 +19,10 @@
 .track { display:flex; touch-action:pan-y pinch-zoom; height:100%; }
 .track button { flex:0 0 100%; min-width:0; cursor:zoom-in; overflow:hidden; position:relative; min-height:clamp(20rem,29vw,29rem); }
 .track img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:1rem; }
-.track .fill { padding:0; object-fit:cover; }
+.track .fill { padding:0; background:#202a32; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .track img { transition:transform .45s ease; }
-  .track button:hover img { transform:scale(1.035); }
+  .track img { transition:filter .25s ease; }
+  .track button:hover img { filter:brightness(1.04); }
 }
 @media (max-width:850px) {
   .banner, .banner:nth-of-type(even) { grid-template-columns:minmax(0,1fr); }
