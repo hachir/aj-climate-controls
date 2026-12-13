@@ -118,7 +118,35 @@ export default function HomePage() {
         </section>
 
         <section id="about" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
-          <h2 id="about-title" data-reveal>About AJ EME</h2>
+          <div className={styles.aboutAside}>
+            <h2 id="about-title" data-reveal>About AJ EME</h2>
+            <figure className={styles.emeLogo} data-reveal>
+              <svg viewBox="0 0 360 170" role="img" aria-label="EME">
+                <defs>
+                  <clipPath id="eme-letters">
+                    <polygon points="10,10 100,10 100,34 36,34 36,58 90,58 90,82 36,82 36,106 100,106 100,130 10,130" />
+                    <polygon points="120,130 120,10 148,10 180,62 212,10 240,10 240,130 214,130 214,56 186,100 174,100 146,56 146,130" />
+                    <polygon points="260,10 350,10 350,34 286,34 286,58 340,58 340,82 286,82 286,106 350,106 350,130 260,130" />
+                  </clipPath>
+                  <linearGradient id="eme-sheen" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="#fff" stopOpacity="0.7" />
+                    <stop offset="1" stopColor="#fff" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <g className={styles.emeLetters}>
+                  <polygon style={{ "--k": 0 } as CSSProperties} pathLength={1} points="10,10 100,10 100,34 36,34 36,58 90,58 90,82 36,82 36,106 100,106 100,130 10,130" />
+                  <polygon style={{ "--k": 1 } as CSSProperties} pathLength={1} points="120,130 120,10 148,10 180,62 212,10 240,10 240,130 214,130 214,56 186,100 174,100 146,56 146,130" />
+                  <polygon style={{ "--k": 2 } as CSSProperties} pathLength={1} points="260,10 350,10 350,34 286,34 286,58 340,58 340,82 286,82 286,106 350,106 350,130 260,130" />
+                </g>
+                <g clipPath="url(#eme-letters)">
+                  <rect className={styles.emeSheen} x="-90" y="0" width="80" height="140" fill="url(#eme-sheen)" />
+                </g>
+                <rect className={styles.emeRule} x="10" y="150" width="340" height="6" rx="1" />
+              </svg>
+              <figcaption>Plumbing, ductwork &amp; controls</figcaption>
+            </figure>
+          </div>
           <div className={styles.aboutText} data-reveal>
             <p className={styles.lead}>{about.intro}</p>
             <h3>Our story</h3>
