@@ -85,14 +85,18 @@ export default function HomePage() {
           <ul className={styles.services} data-reveal="stagger">
             {services.map((service) => (
               <li key={service.id}>
-                <img src={`/gallery/${service.image}.webp`} alt={service.imageAlt} loading="lazy" decoding="async" />
-                <div>
-                  <h3>{service.title}</h3>
-                  <p>{service.summary}</p>
-                  <ul>
-                    {service.work.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                </div>
+                <article className={styles.serviceCard} data-tilt>
+                  <div className={styles.serviceImage}>
+                    <img src={`/gallery/${service.image}.webp`} alt={service.imageAlt} loading="lazy" decoding="async" />
+                  </div>
+                  <div className={styles.serviceBody}>
+                    <h3>{service.title}</h3>
+                    <p>{service.summary}</p>
+                    <ul>
+                      {service.work.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>

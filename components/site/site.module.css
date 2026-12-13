@@ -497,38 +497,75 @@
   .sectionHead { grid-template-columns: 1fr; }
 }
 
-/* Services: trades in priority order, each with a photo. */
+/* Services: trades in priority order, each a card with a photo. The card
+   lifts and tilts toward the pointer, the photo zooms and a sheen crosses it. */
 .services {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
+  gap: 16px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--steel-700);
-  background: var(--steel-700);
   list-style: none;
 }
-.services > li {
+.services > li { display: flex; }
+
+.serviceCard {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
   display: flex;
+  flex: 1;
   flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--steel-700);
+  border-radius: 4px;
   background: var(--steel-900);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform 220ms ease-out, box-shadow 350ms ease, border-color 350ms ease;
+  will-change: transform;
 }
-.services > li > img {
+.serviceCard:hover {
+  --lift: -8px;
+  border-color: rgba(245, 196, 0, 0.75);
+  box-shadow: 0 24px 48px -22px rgba(245, 196, 0, 0.5), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.serviceImage {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--yellow);
+}
+.serviceImage img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-bottom: 3px solid var(--yellow);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 400ms ease;
 }
-.services > li > div {
+.serviceImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, transparent 64%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.serviceCard:hover .serviceImage img { transform: scale(1.08); filter: brightness(1.08) saturate(1.12); }
+.serviceCard:hover .serviceImage::after {
+  transform: translateX(120%);
+  transition: transform 900ms ease;
+}
+
+.serviceBody {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 14px;
   padding: clamp(24px, 3vw, 32px);
 }
-.services h3 { font-size: 1.5rem; font-stretch: 82%; font-weight: 720; }
-.services > li p { color: var(--muted); }
+.services h3 { font-size: 1.5rem; font-stretch: 82%; font-weight: 720; transition: color 250ms ease; }
+.serviceCard:hover h3 { color: var(--yellow); }
+.serviceBody > p { color: var(--muted); }
 .services ul {
   display: grid;
   gap: 8px;
@@ -544,7 +581,7 @@
   align-items: baseline;
 }
 .services ul li::before {
-  /* wire ferrule */
+  /* wire ferrule, stretches out on hover */
   content: "";
   flex: none;
   width: 10px;
@@ -552,19 +589,26 @@
   border-radius: 1px;
   background: var(--yellow);
   transform: translateY(-3px);
+  transition: width 300ms ease;
 }
+.serviceCard:hover ul li::before { width: 18px; }
+.serviceCard:hover ul li:nth-child(2)::before { transition-delay: 60ms; }
+.serviceCard:hover ul li:nth-child(3)::before { transition-delay: 120ms; }
+.serviceCard:hover ul li:nth-child(4)::before { transition-delay: 180ms; }
 
 @media (max-width: 1100px) {
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .services { grid-template-columns: 1fr; }
-  .services > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .services > li > img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--yellow); }
+  .serviceCard { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .serviceImage { border-bottom: 0; border-right: 3px solid var(--yellow); }
+  .serviceImage img { height: 100%; aspect-ratio: auto; }
 }
 @media (max-width: 600px) {
-  .services > li { display: flex; }
-  .services > li > img { aspect-ratio: 3 / 2; border-right: 0; border-bottom: 3px solid var(--yellow); }
+  .serviceCard { display: flex; }
+  .serviceImage { border-right: 0; border-bottom: 3px solid var(--yellow); }
+  .serviceImage img { height: auto; aspect-ratio: 3 / 2; }
 }
 
 /* Process: four terminals on one wire. */
@@ -1041,10 +1085,6 @@
 .tile { transition: border-color 160ms ease, transform 200ms ease; }
 .tile:hover { transform: translateY(-2px); }
 
-/* Service photos ease in closer on hover. */
-.services > li { overflow: hidden; }
-.services > li > img { transition: filter 400ms ease; }
-.services > li:hover > img { filter: brightness(1.08) saturate(1.1); }
 
 /* Photo viewer and mobile menu open with a short movement. */
 @keyframes pop {

@@ -32,7 +32,34 @@ export function Motion() {
     for (const element of targets) {
       if (element.dataset.visible !== "true") observer.observe(element);
     }
-    return () => observer.disconnect();
+    // Cards tilt toward the pointer on devices with a mouse.
+    const cleanups: Array<() => void> = [];
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      for (const card of Array.from(root.querySelectorAll<HTMLElement>("[data-tilt]"))) {
+        const move = (event: PointerEvent) => {
+          const box = card.getBoundingClientRect();
+          const x = (event.clientX - box.left) / box.width - 0.5;
+          const y = (event.clientY - box.top) / box.height - 0.5;
+          card.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+        };
+        const leave = () => {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        };
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerleave", leave);
+        cleanups.push(() => {
+          card.removeEventListener("pointermove", move);
+          card.removeEventListener("pointerleave", leave);
+        });
+      }
+    }
+
+    return () => {
+      observer.disconnect();
+      for (const cleanup of cleanups) cleanup();
+    };
   }, []);
 
   return null;
