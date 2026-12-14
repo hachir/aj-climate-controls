@@ -66,6 +66,14 @@ test("calculator links work from any page and all tool destinations exist", asyn
   assert.ok(reply.links.every((link) => !link.href.startsWith("#")));
 });
 
+test("photo requests open the gallery without taking over work order questions", () => {
+  for (const query of ["Show me HVAC photos", "Equipment pictures", "Ductwork images", "Enlarge a photo"]) {
+    assert.deepEqual(getHelpReply(query).links, [{ label: "View gallery", href: "/#gallery" }], query);
+  }
+  assert.equal(getHelpReply("Photos for a work order").links[0].href, "/#work-orders");
+  assert.notEqual(getHelpReply("photocell").links[0]?.href, "/#gallery");
+});
+
 test("dashboard guidance points to real sections without claiming to change records", async () => {
   const dashboard = await readFile(`${root}/app/page.tsx`, "utf8");
   for (const query of ["work order", "schedule visit", "find equipment", "acknowledge alarm"]) {

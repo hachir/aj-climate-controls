@@ -96,7 +96,7 @@ export function getHelpReply(message: string): HelpReply {
       links: [{ label: "Open the service calendar", href: "/#schedule" }],
     };
   }
-  if (/\b(gallery|equipment gallery|equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
+  if (/\b(gallery|photos?|pictures?|images?|equipment status|search equipment|find equipment|sort equipment|oldest service date|assets?|asset registry)\b/.test(query)) {
     return {
       text: "Open Gallery and choose a category to browse HVAC photos. Select a photo to enlarge it. This gallery does not operate equipment or show live equipment status.",
       links: [{ label: "View gallery", href: "/#gallery" }],
