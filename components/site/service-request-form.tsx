@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { company } from "@/lib/site-content";
 import { SUPPORT_EMAIL } from "@/lib/support";
@@ -29,6 +29,11 @@ function mailto(request: ServiceRequest, reference?: string) {
 export function ServiceRequestForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [errors, setErrors] = useState<Errors>({});
+  const confirmation = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (state.kind === "sent") confirmation.current?.focus();
+  }, [state.kind]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,9 +69,9 @@ export function ServiceRequestForm() {
 
   if (state.kind === "sent") {
     return (
-      <div className={styles.formDone} role="status">
+      <div ref={confirmation} className={styles.formDone} tabIndex={-1} aria-labelledby="request-success-title">
         <CheckCircle2 aria-hidden="true" />
-        <h3>Request sent</h3>
+        <h3 id="request-success-title">Request sent</h3>
         <p>
           Your reference is <strong>{state.reference}</strong>. AJ EME will reply by email at{" "}
           {state.request.email}.
