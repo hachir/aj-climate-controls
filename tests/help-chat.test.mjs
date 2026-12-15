@@ -31,6 +31,8 @@ test("natural-language questions rank the intended tool first", () => {
     ["VFD not working", "/tools/vfd-checkout"],
     ["Check a 0–10 VDC output", "/tools/voltage-troubleshooter"],
     ["Convert 4-20 mA", "/tools/signal-converter"],
+    ["Where is the capacity converter?", "/tools#field-calculators"],
+    ["Control signal converter", "/tools/signal-converter"],
     ["Fire alarm shutdown checkout", "/tools/fire-alarm-shutdown"],
     ["Check the fire alarm dry contact", "/tools/fire-alarm-shutdown"],
     ["CFM calculation please", "/tools#field-calculators"],

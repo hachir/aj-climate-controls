@@ -75,7 +75,7 @@ export const toolDirectory: ToolDirectoryEntry[] = [
     "icon": "Gauge",
     "title": "Field Calculators",
     "description": "Calculate temperature split, superheat, subcooling, round or rectangular duct airflow and HVAC capacity conversions.",
-    "keywords": "cfm btu tons kw delta t refrigerant"
+    "keywords": "cfm btu btuh refrigeration tons thermal kw kilowatts capacity converter delta t refrigerant"
   }
 ];
 

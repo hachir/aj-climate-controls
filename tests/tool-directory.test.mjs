@@ -22,6 +22,13 @@ test("tool search handles case, spacing, punctuation and technical aliases", () 
   assert.equal(searchTools("boiler pump flow")[0].href, "/tools/boiler-flow-checkout");
 });
 
+test("capacity converter labels find the field calculators, not the signal converter", () => {
+  for (const query of ["Capacity converter", "BTUH", "Refrigeration tons", "thermal kW", "kilowatts"]) {
+    assert.deepEqual(searchTools(query).map(tool => tool.href), ["#field-calculators"], query);
+  }
+  assert.deepEqual(searchTools("4-20mA converter").map(tool => tool.href), ["/tools/signal-converter"]);
+});
+
 test("tool search matches all terms in one tool and restores the full directory", () => {
   assert.deepEqual(searchTools("bacnet superheat"), []);
   assert.deepEqual(searchTools("nonexistent tool"), []);
