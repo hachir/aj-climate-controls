@@ -56,7 +56,13 @@ export function ServiceRequestForm() {
       });
       const body = (await response.json().catch(() => ({}))) as { reference?: string; error?: string; fields?: Errors };
       if (!response.ok || !body.reference) {
-        if (body.fields) setErrors(body.fields);
+        if (body.fields) {
+          setErrors(body.fields);
+          const firstInvalidField = Array.from(form.elements).find((element) =>
+            element instanceof HTMLElement &&
+            Boolean(body.fields?.[element.getAttribute("name") as keyof ServiceRequest]));
+          (firstInvalidField as HTMLElement | undefined)?.focus();
+        }
         setState({ kind: "failed", message: body.error ?? "The request could not be sent." });
         return;
       }
