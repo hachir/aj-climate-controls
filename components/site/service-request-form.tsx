@@ -29,6 +29,7 @@ function mailto(request: ServiceRequest, reference?: string) {
 export function ServiceRequestForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [errors, setErrors] = useState<Errors>({});
+  const [messageLength, setMessageLength] = useState(0);
   const confirmation = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,6 +68,7 @@ export function ServiceRequestForm() {
         return;
       }
       form.reset();
+      setMessageLength(0);
       setState({ kind: "sent", reference: body.reference, request: checked.value });
     } catch {
       setState({ kind: "failed", message: "No connection. Check your internet and send the request again." });
@@ -158,12 +160,15 @@ export function ServiceRequestForm() {
         <span>What's going on?</span>
         <textarea
           {...field("message")}
+          aria-describedby={errors.message ? "request-message-error request-message-count" : "request-message-count"}
+          onChange={(event) => setMessageLength(event.target.value.length)}
           rows={5}
           maxLength={requestLimits.message}
           placeholder="Equipment, what it's doing, and anything you've already tried."
           required
         />
         {error("message")}
+        <small id="request-message-count">{messageLength} / {requestLimits.message} characters</small>
       </label>
       <label className={styles.trap} aria-hidden="true">
         Website
