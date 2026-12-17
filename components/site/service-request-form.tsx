@@ -31,6 +31,7 @@ export function ServiceRequestForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [messageLength, setMessageLength] = useState(0);
   const confirmation = useRef<HTMLDivElement>(null);
+  const requestInFlight = useRef(false);
 
   useEffect(() => {
     if (state.kind === "sent") confirmation.current?.focus();
@@ -38,6 +39,7 @@ export function ServiceRequestForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (requestInFlight.current) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const checked = validateServiceRequest(data);
@@ -48,6 +50,7 @@ export function ServiceRequestForm() {
       return;
     }
     setErrors({});
+    requestInFlight.current = true;
     setState({ kind: "sending" });
     try {
       const response = await fetch("/api/service-requests", {
@@ -72,6 +75,8 @@ export function ServiceRequestForm() {
       setState({ kind: "sent", reference: body.reference, request: checked.value });
     } catch {
       setState({ kind: "failed", message: "No connection. Check your internet and send the request again." });
+    } finally {
+      requestInFlight.current = false;
     }
   }
 
