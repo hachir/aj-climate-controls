@@ -390,7 +390,7 @@
 .rail {
   grid-column: 1 / -1;
   margin-top: clamp(40px, 6vw, 72px);
-  padding-bottom: 40px;
+  margin-bottom: 40px;
 }
 .railTrack {
   position: relative;
@@ -401,6 +401,11 @@
   scrollbar-width: none;
 }
 .railTrack::-webkit-scrollbar { display: none; }
+/* The phone fade mask clips the track's own outline, so ring the wrapper instead. */
+@supports selector(:has(*)) {
+  .railTrack:focus-visible { outline: none; }
+  .rail:has(> .railTrack:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 4px; }
+}
 .railTrack::before {
   /* the rail itself */
   content: "";

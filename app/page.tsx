@@ -52,8 +52,9 @@ export default function HomePage() {
           </div>
           <HeroSlider />
 
-          <div className={styles.rail} aria-label="What we work on">
-            <div className={styles.railTrack}>
+          <div className={styles.rail}>
+            {/* Scrolls sideways on phones, so it takes focus for arrow-key scrolling. */}
+            <div className={styles.railTrack} role="region" aria-label="What we work on" tabIndex={0}>
               {systemGroups.map((group, groupIndex) => {
                 const offset = systemGroups.slice(0, groupIndex).reduce((total, item) => total + item.items.length, 0);
                 return (
