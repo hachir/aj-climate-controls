@@ -35,7 +35,7 @@ test("production Worker renders the homepage and HVAC tools", async () => {
         const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
         assert.ok(jsonLd, "homepage local business structured data");
         const data = JSON.parse(jsonLd[1]);
-        assert.equal(data.name, "AJ EME");
+        assert.equal(data.name, "EME Mechanical");
         assert.equal(data.address.postalCode, "84401");
       }
     }

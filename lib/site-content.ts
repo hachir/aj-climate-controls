@@ -5,6 +5,8 @@ const office = { street: "4608 S 3500 W", city: "West Haven", region: "UT", post
 
 export const company = {
   name: "AJ EME",
+  // Business name search engines show for the company (set by the owner). The site brand stays AJ EME.
+  businessName: "EME Mechanical",
   tagline: "Plumbing, ductwork & controls",
   phone: "(801) 746-2828",
   phoneHref: "tel:+18017462828",

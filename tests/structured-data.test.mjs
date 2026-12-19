@@ -18,7 +18,8 @@ test("local business data uses the company's own contact facts", () => {
   const data = localBusinessJsonLd;
   assert.equal(data["@context"], "https://schema.org");
   assert.deepEqual(data["@type"], ["Plumber", "HVACBusiness"]);
-  assert.equal(data.name, "AJ EME");
+  assert.equal(data.name, "EME Mechanical");
+  assert.equal(data.alternateName, "AJ EME");
   assert.equal(data.telephone, "+18017462828");
   assert.equal(data.email, "aj@emeutah.com");
   assert.deepEqual(data.address, {

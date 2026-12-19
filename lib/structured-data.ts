@@ -6,7 +6,8 @@ import { SUPPORT_EMAIL } from "@/lib/support";
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Plumber", "HVACBusiness"],
-  name: company.name,
+  name: company.businessName,
+  alternateName: company.name,
   description:
     "Commercial plumbing, sheet metal ductwork and building controls, plus installation of chillers, boilers and rooftop units, across the Wasatch Front.",
   telephone: company.phoneHref.replace(/^tel:/, ""),
