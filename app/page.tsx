@@ -20,6 +20,7 @@ import { ServiceRequestForm } from "@/components/site/service-request-form";
 import { SiteHeader } from "@/components/site/site-header";
 import styles from "@/components/site/site.module.css";
 import { about, company, process, services, systemGroups } from "@/lib/site-content";
+import { localBusinessJsonLd, serializeJsonLd } from "@/lib/structured-data";
 import { SUPPORT_EMAIL, SUPPORT_EMAIL_HREF } from "@/lib/support";
 import { toolDirectory } from "@/lib/tool-directory";
 
@@ -28,6 +29,7 @@ const toolIcons = { Cable, Fan, Flame, Gauge, Settings2, Siren, Waves, Zap };
 export default function HomePage() {
   return (
     <div className={styles.site} data-motion-root>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(localBusinessJsonLd) }} />
       <Motion />
       <a className={styles.skipLink} href="#main">Skip to content</a>
       <SiteHeader />

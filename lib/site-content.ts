@@ -1,12 +1,15 @@
 // Customer-facing copy for the AJ EME homepage. Keep claims factual: no invented
 // years in business, project counts, certifications or testimonials.
 
+const office = { street: "4608 S 3500 W", city: "West Haven", region: "UT", postalCode: "84401" };
+
 export const company = {
   name: "AJ EME",
   tagline: "Plumbing, ductwork & controls",
   phone: "(801) 746-2828",
   phoneHref: "tel:+18017462828",
-  address: "4608 S 3500 W, West Haven, UT 84401",
+  office,
+  address: `${office.street}, ${office.city}, ${office.region} ${office.postalCode}`,
   mapHref: "https://maps.google.com/?q=4608+S+3500+W,+West+Haven,+UT+84401",
   serviceArea: "West Haven, Ogden, Salt Lake City and the Wasatch Front",
 };
