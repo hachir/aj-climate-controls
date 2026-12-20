@@ -31,6 +31,13 @@ test("production Worker renders the homepage and HVAC tools", async () => {
       const html = await response.text();
       assert.match(html, expected, route);
       assert.match(html, /Chat for Help/, `global help launcher on ${route}`);
+      if (route.startsWith("/tools/")) {
+        // Each tool page names itself in the browser tab and search results.
+        const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+        assert.match(title, expected, `page title on ${route}`);
+        assert.match(title, / \| AJ EME$/, `page title on ${route}`);
+        assert.doesNotMatch(html, /<meta name="description" content="AJ EME installs/, `tool description on ${route}`);
+      }
       if (route === "/") {
         const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
         assert.ok(jsonLd, "homepage local business structured data");

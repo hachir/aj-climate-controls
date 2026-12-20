@@ -79,6 +79,14 @@ export const toolDirectory: ToolDirectoryEntry[] = [
   }
 ];
 
+// Browser-tab title and search description for a tool page, taken from its directory
+// entry so each tool shows its own name instead of the homepage title.
+export function toolPageMetadata(href: string): { title: string; description: string } {
+  const tool = toolDirectory.find((entry) => entry.href === href);
+  if (!tool) throw new Error(`No tool directory entry for ${href}`);
+  return { title: `${tool.title} | AJ EME`, description: tool.description };
+}
+
 export function toolSearchWords(value: string): string[] {
   return value.toLowerCase()
     // Apply the same normalization to queries and directory text. Limit unit
