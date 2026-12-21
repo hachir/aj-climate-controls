@@ -187,6 +187,9 @@ export function ServiceRequestForm() {
       <button type="submit" className={styles.buttonPrimary} disabled={state.kind === "sending"}>
         {state.kind === "sending" ? "Sending request…" : "Send request"}
       </button>
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {state.kind === "sending" ? "Sending your service request. Please wait." : ""}
+      </span>
     </form>
   );
 }
