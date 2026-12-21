@@ -35,6 +35,38 @@ test("missing or invalid fields return a message for each field", () => {
   assert.deepEqual(Object.keys(result.errors).sort(), ["email", "location", "message", "name", "phone", "service", "urgency"]);
 });
 
+test("phone numbers with an office extension or pasted dashes are accepted as typed", () => {
+  for (const phone of [
+    "8015550100",
+    "555-0100",
+    "+1 801.555.0100",
+    "(801) 555-0100 x12",
+    "(801) 555-0100 ext 12",
+    "801-555-0100, Ext. 12",
+    "801-555-0100 extension 12",
+    "801-555-0100 #12",
+    "801\u2011555\u20110100",
+    "801\u2013555\u20130100",
+  ]) {
+    const result = validateServiceRequest({ ...valid, phone });
+    assert.equal(result.ok, true, phone);
+    assert.equal(result.value.phone, phone);
+  }
+});
+
+test("phone stays optional and invisible marks from a contacts app are removed", () => {
+  assert.equal(validateServiceRequest({ ...valid, phone: "" }).ok, true);
+  assert.equal(validateServiceRequest({ ...valid, phone: "\u202d(801) 555-0100\u202c" }).value.phone, "(801) 555-0100");
+});
+
+test("a phone entry without a full number is rejected", () => {
+  for (const phone of ["-------", "xxxxxxx", "( ) - ...", "555-12", "ext 12345678", "555-01 ext 1234", "call me at 801-555-0100"]) {
+    const result = validateServiceRequest({ ...valid, phone });
+    assert.equal(result.ok, false, phone);
+    assert.deepEqual(Object.keys(result.errors), ["phone"], phone);
+  }
+});
+
 test("urgency defaults to routine and long text is capped", () => {
   const result = validateServiceRequest({ ...valid, urgency: "", message: "x".repeat(5000) });
   assert.equal(result.ok, true);
