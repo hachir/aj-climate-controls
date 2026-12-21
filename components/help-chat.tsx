@@ -8,7 +8,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Dia
 import { getHelpReply, helpTopics, helpWelcome, HELP_MESSAGE_LIMIT, type HelpReply } from "@/lib/help-chat";
 import styles from "./help-chat.module.css";
 
-type Message = HelpReply & { id: number; speaker: "You" | "AJ guide" };
+type Message = HelpReply & { id: number; speaker: "You" | "EME guide" };
 
 export function HelpChat() {
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export function HelpChat() {
     const text = value.trim();
     if (!text || text.length > HELP_MESSAGE_LIMIT) return;
     const question: Message = { id: ++sequence.current, speaker: "You", text, links: [] };
-    const answer: Message = { id: ++sequence.current, speaker: "AJ guide", ...getHelpReply(text) };
+    const answer: Message = { id: ++sequence.current, speaker: "EME guide", ...getHelpReply(text) };
     setMessages((current) => [...current, question, answer].slice(-40));
     setDraft("");
     setAnnouncement("");
@@ -63,7 +63,7 @@ export function HelpChat() {
             <MessageCircle aria-hidden="true" size={24} />
             <div>
               <DialogTitle className={styles.title}>Chat for Help</DialogTitle>
-              <span className={styles.subtitle}>AJ EME · Guided help</span>
+              <span className={styles.subtitle}>EME Mechanical · Guided help</span>
             </div>
           </div>
           <div className={styles.controls}>
@@ -80,7 +80,7 @@ export function HelpChat() {
         </DialogDescription>
         <div ref={log} className={styles.log} role="log" aria-label="Help conversation" aria-live="polite" aria-relevant="additions" tabIndex={0}>
           <div className={styles.message}>
-            <span className={styles.speaker}>AJ guide</span>
+            <span className={styles.speaker}>EME guide</span>
             <p>{helpWelcome.text}</p>
           </div>
           {messages.map((message) => (

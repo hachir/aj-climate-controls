@@ -1,14 +1,14 @@
 import { requestEmailBody, type ServiceRequest } from "./service-request";
 import { SUPPORT_EMAIL } from "./support";
 
-// New service requests are emailed to AJ EME through Resend (https://resend.com).
+// New service requests are emailed to EME Mechanical through Resend (https://resend.com).
 // Worker settings, set in the Cloudflare dashboard:
 //   RESEND_API_KEY  secret, required. Without it requests are still saved, just not emailed.
 //   NOTIFY_EMAIL    optional, who receives the email. Defaults to the support address.
 //   EMAIL_FROM      optional, the sender. Must be on a domain verified in Resend.
 //                   Defaults to Resend's test sender, which can only email the
 //                   address the Resend account was created with.
-export const DEFAULT_FROM = "AJ EME Website <onboarding@resend.dev>";
+export const DEFAULT_FROM = "EME Mechanical Website <onboarding@resend.dev>";
 const RESEND_URL = "https://api.resend.com/emails";
 const TIMEOUT_MS = 8_000;
 

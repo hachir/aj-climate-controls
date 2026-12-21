@@ -1,4 +1,4 @@
-/* AJ EME customer site. Dark steel enclosure palette, safety yellow only for
+/* EME Mechanical customer site. Dark steel enclosure palette, safety yellow only for
    actions and the live accents. Archivo with its width axis carries the type. */
 
 .site {
@@ -139,7 +139,7 @@
 .brand img { flex: none; }
 .brand > span { display: grid; line-height: 1.15; }
 .brand strong { font-size: 1.2rem; font-stretch: 82%; font-weight: 780; letter-spacing: 0.01em; }
-/* Wordmark: AJ in white, EME in yellow. */
+/* Wordmark: EME in yellow, Mechanical in white. */
 .brandEme { color: var(--yellow); }
 .brand small { color: var(--muted); font-size: 0.8125rem; font-stretch: 92%; }
 

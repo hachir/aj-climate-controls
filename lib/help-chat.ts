@@ -10,7 +10,7 @@ export const helpTopics = [
   "Request service",
   "What services do you offer?",
   "Find an HVAC tool",
-  "Contact AJ EME",
+  "Contact EME Mechanical",
 ] as const;
 
 const allTools: HelpLink = { label: "Browse all HVAC tools", href: "/tools" };
@@ -19,7 +19,7 @@ const call: HelpLink = { label: `Call ${company.phone}`, href: company.phoneHref
 const request: HelpLink = { label: "Open the request form", href: "/#request" };
 
 export const helpWelcome: HelpReply = {
-  text: "Hi! I can help you request service, learn what AJ EME does, find a field tool, or contact us. Choose a topic below or type a short question in English.",
+  text: "Hi! I can help you request service, learn what EME Mechanical does, find a field tool, or contact us. Choose a topic below or type a short question in English.",
   links: [],
 };
 
@@ -77,37 +77,37 @@ export function getHelpReply(message: string): HelpReply {
   }
   if (/\b(email|support|reach|person|phone|call you|call us|contact us|contact aj)\b/.test(query) || query === "contact") {
     return {
-      text: `Call AJ EME at ${company.phone} or email ${SUPPORT_EMAIL}. Describe the building and the issue, without passwords or sensitive site details. The email link opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
+      text: `Call EME Mechanical at ${company.phone} or email ${SUPPORT_EMAIL}. Describe the building and the issue, without passwords or sensitive site details. The email link opens your mail app; no message is sent by this chat. A response time is not guaranteed.`,
       links: [contact, call],
     };
   }
   if (/\b(request|quote|estimate|bid|book|booking|schedule|appointment|service call|site visit|repair|hire)\b/.test(query)) {
     return {
-      text: "Use the Request service form on the homepage. Describe the equipment and what it is doing, and AJ EME replies by email to plan the next step. This chat does not send or book requests.",
+      text: "Use the Request service form on the homepage. Describe the equipment and what it is doing, and EME Mechanical replies by email to plan the next step. This chat does not send or book requests.",
       links: [request, call],
     };
   }
   if (/\b(services?|offer|what do you do|what does aj|work do you|capabilit\w*)\b/.test(query)) {
     return {
-      text: `AJ EME handles ${services.map((service) => service.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} for commercial buildings, on new construction, remodels and service calls.`,
+      text: `EME Mechanical handles ${services.map((service) => service.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} for commercial buildings, on new construction, remodels and service calls.`,
       links: [{ label: "See services", href: "/#services" }, request],
     };
   }
   if (/\b(where are you|where is aj|location|located|address|office|service area|areas you serve|ogden|west haven|salt lake|utah)\b/.test(query)) {
     return {
-      text: `AJ EME is at ${company.address} and works across ${company.serviceArea}.`,
+      text: `EME Mechanical is at ${company.address} and works across ${company.serviceArea}.`,
       links: [{ label: "Open in Maps", href: company.mapHref }, request],
     };
   }
   if (/\b(about|company|story|who are you|owner)\b/.test(query)) {
     return {
-      text: "Read about AJ EME and how we work with developers, builders, building owners and property managers.",
-      links: [{ label: "About AJ EME", href: "/#about" }],
+      text: "Read about EME Mechanical and how we work with developers, builders, building owners and property managers.",
+      links: [{ label: "About EME Mechanical", href: "/#about" }],
     };
   }
   if (/\b(gallery|photos?|pictures?|equipment)\b/.test(query)) {
     return {
-      text: "Browse photos of the controllers, drives, actuators and equipment AJ EME works on. Choose a category to filter, and select a photo to enlarge it.",
+      text: "Browse photos of the controllers, drives, actuators and equipment EME Mechanical works on. Choose a category to filter, and select a photo to enlarge it.",
       links: [{ label: "View equipment", href: "/#equipment" }],
     };
   }
@@ -123,7 +123,7 @@ export function getHelpReply(message: string): HelpReply {
     };
   }
   return {
-    text: "I don't have a prepared answer for that. I can help you request service, find a field tool, or contact AJ EME. Try a topic below or email us.",
+    text: "I don't have a prepared answer for that. I can help you request service, find a field tool, or contact EME Mechanical. Try a topic below or email us.",
     links: [request, allTools, contact],
   };
 }

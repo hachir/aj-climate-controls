@@ -1,12 +1,12 @@
-// Customer-facing copy for the AJ EME homepage. Keep claims factual: no invented
+// Customer-facing copy for the EME Mechanical homepage. Keep claims factual: no invented
 // years in business, project counts, certifications or testimonials.
 
 const office = { street: "4608 S 3500 W", city: "West Haven", region: "UT", postalCode: "84401" };
 
 export const company = {
-  name: "AJ EME",
-  // Business name search engines show for the company (set by the owner). The site brand stays AJ EME.
-  businessName: "EME Mechanical",
+  name: "EME Mechanical",
+  // The site's former name, kept so search engines connect the two.
+  formerName: "AJ EME",
   tagline: "Plumbing, ductwork & controls",
   phone: "(801) 746-2828",
   phoneHref: "tel:+18017462828",
@@ -16,7 +16,7 @@ export const company = {
   serviceArea: "West Haven, Ogden, Salt Lake City and the Wasatch Front",
 };
 
-// Company copy supplied by AJ EME. Keep the wording as written.
+// Company copy supplied by the owner. Keep the wording as written.
 export const about = {
   intro:
     "Whether you are a developer, builder, building owner, or property manager, we are here to serve. We are versatile, competent, affordable, and fair. We are not home run hitters; rather, single hitters. Meaning we are in this to serve your needs. If we perform to your satisfaction, you will ask us to come back as the need arises. We believe in life-long relationships with our customers. Your financial health and stability are our financial health and stability.",

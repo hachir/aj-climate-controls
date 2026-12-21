@@ -59,7 +59,7 @@ test("tools page renders accessible search, all destination links and calculator
 
 test("each tool page gets its own title and description from the directory", () => {
   for (const tool of toolDirectory.filter((entry) => entry.href.startsWith("/tools/"))) {
-    assert.deepEqual(toolPageMetadata(tool.href), { title: `${tool.title} | AJ EME`, description: tool.description });
+    assert.deepEqual(toolPageMetadata(tool.href), { title: `${tool.title} | EME Mechanical`, description: tool.description });
   }
   assert.throws(() => toolPageMetadata("/tools/missing"), /No tool directory entry/);
 });

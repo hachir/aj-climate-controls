@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("service request insert failed", error);
     return json(
-      { error: "The request could not be saved. Email or call AJ EME instead." },
+      { error: "The request could not be saved. Email or call EME Mechanical instead." },
       503,
     );
   }

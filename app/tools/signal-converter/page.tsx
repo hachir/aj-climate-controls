@@ -27,9 +27,9 @@ export default function SignalConverterPage() {
     <main className="dashboard-app">
       <header className="main-navbar">
         <div className="navbar-inner hvac-navbar">
-          <Link className="dashboard-brand" href="/" aria-label="AJ EME home">
+          <Link className="dashboard-brand" href="/" aria-label="EME Mechanical home">
             <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-            <div><strong>AJ <span className="brand-eme">EME</span></strong><small>Plumbing, ductwork &amp; controls</small></div>
+            <div><strong><span className="brand-eme">EME</span> Mechanical</strong><small>Plumbing, ductwork &amp; controls</small></div>
           </Link>
           <Link className="hvac-back-link" href="/tools"><ArrowLeft aria-hidden="true" /><span>Back to tools</span></Link>
         </div>

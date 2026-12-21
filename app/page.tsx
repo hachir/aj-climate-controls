@@ -39,7 +39,7 @@ export default function HomePage() {
           <div className={styles.heroText}>
             <h1 id="hero-title">Plumbing, ductwork and controls for commercial buildings.</h1>
             <p>
-              AJ EME installs and services plumbing, sheet metal ductwork and building controls,
+              EME Mechanical installs and services plumbing, sheet metal ductwork and building controls,
               and installs chillers, boilers and rooftop units, for developers, builders,
               building owners and property managers across the Wasatch Front.
             </p>
@@ -122,7 +122,7 @@ export default function HomePage() {
 
         <section id="about" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
           <div className={styles.aboutAside}>
-            <h2 id="about-title" data-reveal>About AJ EME</h2>
+            <h2 id="about-title" data-reveal>About EME Mechanical</h2>
             <figure className={styles.emeLogo} data-reveal>
               <svg viewBox="0 0 360 170" role="img" aria-label="EME">
                 <defs>
@@ -227,7 +227,7 @@ export default function HomePage() {
           <div className={styles.footerBrand}>
             <img src="/logo-mark.svg" alt="" width="44" height="44" />
             <div>
-              <strong>AJ <span className={styles.brandEme}>EME</span></strong>
+              <strong><span className={styles.brandEme}>EME</span> Mechanical</strong>
               <p>Plumbing, ductwork, controls and equipment installation for commercial buildings across {company.serviceArea}.</p>
             </div>
           </div>

@@ -86,7 +86,7 @@ export function ServiceRequestForm() {
         <CheckCircle2 aria-hidden="true" />
         <h3 id="request-success-title">Request sent</h3>
         <p>
-          Your reference is <strong>{state.reference}</strong>. AJ EME will reply by email at{" "}
+          Your reference is <strong>{state.reference}</strong>. EME Mechanical will reply by email at{" "}
           {state.request.email}.
         </p>
         <p>For urgent work, also call {company.phone} or email a copy of this request.</p>

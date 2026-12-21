@@ -1,6 +1,6 @@
-# AJ EME
+# EME Mechanical
 
-Customer website for AJ EME, an HVAC controls and building automation company in
+Customer website for EME Mechanical, an HVAC controls and building automation company in
 West Haven, Utah. Built with Vinext, React, TypeScript, Cloudflare D1 and Drizzle.
 
 ## Features
@@ -18,7 +18,7 @@ the form and the API in `lib/service-request.ts`.
 
 ### Request emails
 
-Each saved request is also emailed to AJ EME through [Resend](https://resend.com).
+Each saved request is also emailed to EME Mechanical through [Resend](https://resend.com).
 The email's Reply-To is the customer, so replying answers them directly. Set these
 on the Worker in the Cloudflare dashboard (Workers & Pages > aj-climate-controls >
 Settings > Variables and Secrets):
@@ -27,7 +27,7 @@ Settings > Variables and Secrets):
 | --- | --- | --- |
 | `RESEND_API_KEY` | Secret | API key from resend.com (required) |
 | `NOTIFY_EMAIL` | Text | Who receives requests. Defaults to `aj@emeutah.com` |
-| `EMAIL_FROM` | Text | Sender, e.g. `AJ EME Website <requests@emeutah.com>`, once emeutah.com is verified in Resend |
+| `EMAIL_FROM` | Text | Sender, e.g. `EME Mechanical Website <requests@emeutah.com>`, once emeutah.com is verified in Resend |
 
 Until a domain is verified, Resend's test sender `onboarding@resend.dev` is used, and it
 can only email the address the Resend account was created with. If the key is missing

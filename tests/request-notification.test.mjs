@@ -21,7 +21,7 @@ const request = {
   message: "Panel <b>dead</b> & alarms\nafter storm.",
 };
 
-test("the email goes to AJ EME and replies go to the customer", () => {
+test("the email goes to EME Mechanical and replies go to the customer", () => {
   const email = buildNotification(request, "AJE-0007");
   assert.deepEqual(email.to, [SUPPORT_EMAIL]);
   assert.equal(email.from, DEFAULT_FROM);

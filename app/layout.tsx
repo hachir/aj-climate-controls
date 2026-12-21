@@ -16,9 +16,9 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  title: "AJ EME | Commercial Plumbing, Ductwork & Controls in Utah",
+  title: "EME Mechanical | Commercial Plumbing, Ductwork & Controls in Utah",
   description:
-    "AJ EME installs and services commercial plumbing, sheet metal ductwork and building controls, and installs chillers, boilers and rooftop units across the Wasatch Front. Request service online.",
+    "EME Mechanical installs and services commercial plumbing, sheet metal ductwork and building controls, and installs chillers, boilers and rooftop units across the Wasatch Front. Request service online.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

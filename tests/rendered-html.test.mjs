@@ -35,8 +35,8 @@ test("production Worker renders the homepage and HVAC tools", async () => {
         // Each tool page names itself in the browser tab and search results.
         const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
         assert.match(title, expected, `page title on ${route}`);
-        assert.match(title, / \| AJ EME$/, `page title on ${route}`);
-        assert.doesNotMatch(html, /<meta name="description" content="AJ EME installs/, `tool description on ${route}`);
+        assert.match(title, / \| EME Mechanical$/, `page title on ${route}`);
+        assert.doesNotMatch(html, /<meta name="description" content="EME Mechanical installs/, `tool description on ${route}`);
       }
       if (route === "/") {
         const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

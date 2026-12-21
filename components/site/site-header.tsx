@@ -26,10 +26,10 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <a className={styles.brand} href="/" aria-label="AJ EME home">
+        <a className={styles.brand} href="/" aria-label="EME Mechanical home">
           <img src="/logo-mark.svg" alt="" width="40" height="40" />
           <span>
-            <strong>AJ <span className={styles.brandEme}>EME</span></strong>
+            <strong><span className={styles.brandEme}>EME</span> Mechanical</strong>
             <small>{company.tagline}</small>
           </span>
         </a>

@@ -84,7 +84,7 @@ export const toolDirectory: ToolDirectoryEntry[] = [
 export function toolPageMetadata(href: string): { title: string; description: string } {
   const tool = toolDirectory.find((entry) => entry.href === href);
   if (!tool) throw new Error(`No tool directory entry for ${href}`);
-  return { title: `${tool.title} | AJ EME`, description: tool.description };
+  return { title: `${tool.title} | EME Mechanical`, description: tool.description };
 }
 
 export function toolSearchWords(value: string): string[] {
