@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import styles from "./site.module.css";
 
 // One photo per trade, in company priority order.
@@ -18,8 +18,14 @@ const INTERVAL_MS = 5000;
 
 export function HeroSlider() {
   const [index, setIndex] = useState(0);
+  // Hover or keyboard focus holds the current photo for a moment.
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  // The visitor's own play/pause choice. Until they pick, photos rotate unless
+  // the system asks for reduced motion.
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const playing = choice ? choice === "play" : !reducedMotion;
+  const rotating = playing && !paused;
 
   const go = useCallback((next: number) => {
     setIndex((next + slides.length) % slides.length);
@@ -34,19 +40,19 @@ export function HeroSlider() {
   }, []);
 
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (!rotating) return;
     const timer = window.setTimeout(() => {
       if (document.visibilityState === "visible") setIndex((value) => (value + 1) % slides.length);
     }, INTERVAL_MS);
     return () => window.clearTimeout(timer);
-  }, [index, paused, reducedMotion]);
+  }, [index, rotating]);
 
   return (
     <figure
       className={styles.heroPanel}
       aria-roledescription="carousel"
       aria-label="Our work"
-      data-paused={paused || reducedMotion}
+      data-paused={!rotating}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -59,6 +65,21 @@ export function HeroSlider() {
       }}
     >
       <div className={styles.slider}>
+        {/* First in tab order so keyboard and touch users can stop the rotation. */}
+        <button
+          type="button"
+          className={styles.slideToggle}
+          data-slideshow-toggle
+          aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+          onClick={() => {
+            setChoice(playing ? "pause" : "play");
+            // Start right away, even while the pointer or focus is on the photos.
+            if (!playing) setPaused(false);
+          }}
+        >
+          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        </button>
+
         <div className={styles.slideTrack} style={{ transform: `translateX(-${index * 100}%)` }}>
           {slides.map((slide, position) => (
             <div
@@ -82,7 +103,7 @@ export function HeroSlider() {
           ))}
         </div>
 
-        <p className={styles.slideCaption} aria-live={paused ? "polite" : "off"}>
+        <p className={styles.slideCaption} aria-live={rotating ? "off" : "polite"}>
           <span>{String(index + 1).padStart(2, "0")}</span> {slides[index].caption}
         </p>
 

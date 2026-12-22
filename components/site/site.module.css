@@ -331,6 +331,34 @@
 .slideNext { right: 12px; }
 .slider:hover .slideArrow,
 .slideArrow:focus-visible { opacity: 1; }
+
+/* Pause/play for the photo rotation. Always shown so touch users can stop it. */
+.slideToggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--steel-600);
+  border-radius: 50%;
+  background: rgb(22 25 28 / 0.75);
+  color: var(--label);
+  cursor: pointer;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+/* 44px touch target around the 36px button. */
+.slideToggle::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.slideToggle svg { width: 16px; height: 16px; fill: currentColor; }
+.slideToggle:hover { border-color: var(--yellow); background: var(--yellow); color: var(--steel-950); }
+.slideToggle:focus-visible { outline: 2px solid var(--yellow-hot); outline-offset: 2px; }
 .slideArrow:hover { border-color: var(--yellow); background: var(--yellow); color: var(--steel-950); }
 .slideArrow:focus-visible { outline: 2px solid var(--yellow-hot); outline-offset: 2px; }
 

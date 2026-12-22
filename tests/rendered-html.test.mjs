@@ -44,6 +44,7 @@ test("production Worker renders the homepage and HVAC tools", async () => {
         const data = JSON.parse(jsonLd[1]);
         assert.equal(data.name, "EME Mechanical");
         assert.equal(data.address.postalCode, "84401");
+        assert.match(html, /aria-label="Pause slideshow"/, "hero slideshow pause control");
       }
     }
   } finally {
