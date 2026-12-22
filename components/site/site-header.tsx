@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, Wrench, X } from "lucide-react";
 import { company } from "@/lib/site-content";
 import styles from "./site.module.css";
@@ -15,10 +15,15 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [open]);
@@ -49,6 +54,7 @@ export function SiteHeader() {
             <Wrench aria-hidden="true" /> Request service
           </a>
           <button
+            ref={menuButton}
             type="button"
             className={styles.menuButton}
             aria-expanded={open}
