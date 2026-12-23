@@ -24,6 +24,10 @@ export function EquipmentGrid() {
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const grid = useRef<HTMLUListElement>(null);
+  // Set when "Show all" is pressed: that button disappears, so focus moves to the
+  // first newly shown photo instead of falling back to the page and skipping them.
+  const focusFirstNew = useRef(false);
 
   const items = useMemo(
     () => (filter === ALL ? allItems : allItems.filter((item) => item.category === filter)),
@@ -38,6 +42,12 @@ export function EquipmentGrid() {
     if (current && !element.open) element.showModal();
     if (!current && element.open) element.close();
   }, [current]);
+
+  useEffect(() => {
+    if (!expanded || !focusFirstNew.current) return;
+    focusFirstNew.current = false;
+    grid.current?.querySelectorAll<HTMLButtonElement>("li > button")[FIRST_PAGE]?.focus();
+  }, [expanded]);
 
   const step = (direction: number) =>
     setActive((index) => (index === null ? null : (index + direction + items.length) % items.length));
@@ -60,7 +70,7 @@ export function EquipmentGrid() {
         ))}
       </div>
 
-      <ul className={styles.grid}>
+      <ul ref={grid} className={styles.grid}>
         {visible.map((item, index) => (
           <li key={item.file}>
             <button
@@ -81,7 +91,14 @@ export function EquipmentGrid() {
       </ul>
 
       {filter === ALL && !expanded ? (
-        <button type="button" className={styles.buttonGhost} onClick={() => setExpanded(true)}>
+        <button
+          type="button"
+          className={styles.buttonGhost}
+          onClick={() => {
+            focusFirstNew.current = true;
+            setExpanded(true);
+          }}
+        >
           Show all {allItems.length} photos
         </button>
       ) : null}
