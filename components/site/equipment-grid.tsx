@@ -70,6 +70,9 @@ export function EquipmentGrid() {
         ))}
       </div>
 
+      <p role="status" aria-live="polite" aria-atomic="true">
+        Showing {visible.length} of {items.length} photos · {filter}
+      </p>
       <ul ref={grid} className={styles.grid}>
         {visible.map((item, index) => (
           <li key={item.file}>
