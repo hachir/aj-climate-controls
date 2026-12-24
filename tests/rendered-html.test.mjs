@@ -31,6 +31,10 @@ test("production Worker renders the homepage and HVAC tools", async () => {
       const html = await response.text();
       assert.match(html, expected, route);
       assert.match(html, /Chat for Help/, `global help launcher on ${route}`);
+      // The logo link's spoken name must contain its visible name and tagline (WCAG 2.5.3).
+      const logoLink = html.match(/<a\b[^>]*\baria-label="EME Mechanical, Plumbing, ductwork &amp; controls, home"[^>]*>/)?.[0] ?? "";
+      assert.match(logoLink, /\bhref="\/"/, `logo link name on ${route}`);
+      assert.doesNotMatch(html, /aria-label="EME Mechanical home"/, `logo link name on ${route}`);
       if (route.startsWith("/tools/")) {
         // Each tool page names itself in the browser tab and search results.
         const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";

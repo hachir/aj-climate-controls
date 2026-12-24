@@ -40,9 +40,9 @@ export default function RtuAhuCheckoutPage() {
     <main className="dashboard-app">
       <header className="main-navbar">
         <div className="navbar-inner hvac-navbar">
-          <Link className="dashboard-brand" href="/" aria-label="EME Mechanical home">
+          <Link className="dashboard-brand" href="/" aria-label="EME Mechanical, Plumbing, ductwork &amp; controls, home">
             <img className="brand-mark" src="/logo-mark.svg" alt="" width="48" height="48" />
-            <div><strong><span className="brand-eme">EME</span> Mechanical</strong><small>Plumbing, ductwork &amp; controls</small></div>
+            <div><strong><span className="brand-eme">EME</span> Mechanical</strong> <small>Plumbing, ductwork &amp; controls</small></div>
           </Link>
           <Link className="hvac-back-link" href="/tools"><ArrowLeft aria-hidden="true" /><span>Back to tools</span></Link>
         </div>

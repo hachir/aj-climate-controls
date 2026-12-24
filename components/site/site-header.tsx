@@ -31,10 +31,11 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <a className={styles.brand} href="/" aria-label="EME Mechanical home">
+        {/* The spoken name includes the visible name and tagline, so voice control users can say what they see. */}
+        <a className={styles.brand} href="/" aria-label={`EME Mechanical, ${company.tagline}, home`}>
           <img src="/logo-mark.svg" alt="" width="40" height="40" />
           <span>
-            <strong><span className={styles.brandEme}>EME</span> Mechanical</strong>
+            <strong><span className={styles.brandEme}>EME</span> Mechanical</strong>{" "}
             <small>{company.tagline}</small>
           </span>
         </a>
