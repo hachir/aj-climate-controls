@@ -35,6 +35,14 @@ test("production Worker renders the homepage and HVAC tools", async () => {
       const logoLink = html.match(/<a\b[^>]*\baria-label="EME Mechanical, Plumbing, ductwork &amp; controls, home"[^>]*>/)?.[0] ?? "";
       assert.match(logoLink, /\bhref="\/"/, `logo link name on ${route}`);
       assert.doesNotMatch(html, /aria-label="EME Mechanical home"/, `logo link name on ${route}`);
+      // Link previews in texts, email and social apps: every page shares the brand
+      // image at an absolute URL and previews with its own page title.
+      const meta = (attr, key) => html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
+      assert.equal(meta("property", "og:image"), "https://aj-climate-controls.ha1991ha.workers.dev/og-image.jpg", `share image on ${route}`);
+      assert.equal(meta("property", "og:image:width"), "1200", `share image size on ${route}`);
+      assert.equal(meta("property", "og:title"), html.match(/<title>([^<]*)<\/title>/)?.[1], `share title on ${route}`);
+      assert.equal(meta("property", "og:site_name"), "EME Mechanical", `share site name on ${route}`);
+      assert.equal(meta("name", "twitter:card"), "summary_large_image", `share card on ${route}`);
       if (route.startsWith("/tools/")) {
         // Each tool page names itself in the browser tab and search results.
         const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
@@ -51,6 +59,9 @@ test("production Worker renders the homepage and HVAC tools", async () => {
         assert.match(html, /aria-label="Pause slideshow"/, "hero slideshow pause control");
       }
     }
+    const shareImage = await worker.fetch("/og-image.jpg");
+    assert.equal(shareImage.status, 200, "share image is served");
+    assert.match(shareImage.headers.get("content-type") ?? "", /^image\/jpeg\b/i, "share image type");
   } finally {
     await worker.stop();
   }

@@ -8,6 +8,9 @@ export const company = {
   // The site's former name, kept so search engines connect the two.
   formerName: "AJ EME",
   tagline: "Plumbing, ductwork & controls",
+  // Public address of the live site, used for absolute links such as the share image.
+  // Update it if the site moves to its own domain.
+  siteUrl: "https://aj-climate-controls.ha1991ha.workers.dev",
   phone: "(801) 746-2828",
   phoneHref: "tel:+18017462828",
   office,

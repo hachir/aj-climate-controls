@@ -131,6 +131,8 @@ alarm and appointment tables from the retired operations dashboard are left in p
 - `public/favicon.svg` — custom AJ brand icon
 - `public/logo.svg` — full horizontal vector logo
 - `public/logo-mark.svg` — compact vector brand mark
+- `public/og-image.jpg` — 1200×630 link preview image for texts, email and social apps
+  (set in `app/layout.tsx`; absolute URL built from `company.siteUrl` in `lib/site-content.ts`)
 
 ## HVAC tools
 
