@@ -34,6 +34,18 @@ can only email the address the Resend account was created with. If the key is mi
 or Resend fails, the request is still saved and the error is logged
 (`service request email not sent`) in the Worker's logs. Code: `lib/request-notification.ts`.
 
+### Service request admin page
+
+Staff manage requests at `/admin`: every request from the form, newest first, with a
+status (New, Contacted, Scheduled, Done), private notes and a CSV download.
+
+The page is protected by one password kept in the Worker secret `ADMIN_PASSWORD`
+(at least 12 characters). Set it in Cloudflare: Workers & Pages > aj-climate-controls >
+Settings > Variables and Secrets > Add > type **Secret**. It is never stored in this
+repository or the database. Signing in sets a signed cookie for 14 days; changing the
+password signs everyone out. After 8 wrong passwords from one address, sign-in pauses
+for 15 minutes. For local development put the password in `.dev.vars` (ignored by git).
+
 ### Reading service requests
 
 Requests are stored in D1. To list the newest ones:

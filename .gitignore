@@ -43,3 +43,4 @@ next-env.d.ts
 
 # Local TypeScript incremental cache
 *.tsbuildinfo
+.dev.vars*

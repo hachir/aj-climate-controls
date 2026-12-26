@@ -111,7 +111,20 @@ export const serviceRequests = sqliteTable(
     urgency: text("urgency").notNull(),
     message: text("message").notNull(),
     status: text("status").notNull().default("New"),
+    notes: text("notes").notNull().default(""),
     createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+    updatedAt: text("updated_at"),
   },
   (table) => [index("service_requests_created_idx").on(table.createdAt)],
+);
+
+// Failed admin sign-ins, used to slow down password guessing.
+export const adminLoginAttempts = sqliteTable(
+  "admin_login_attempts",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    ip: text("ip").notNull(),
+    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => [index("admin_login_attempts_ip_idx").on(table.ip, table.createdAt)],
 );
