@@ -31,6 +31,15 @@ test("hero photo slideshow can be paused and played", () => {
   assert.match(css, /\.slideToggle:focus-visible \{[^}]*outline: 2px solid/);
 });
 
+test("hero photo dots keep their 24px tap area", () => {
+  const css = readFileSync("components/site/site.module.css", "utf8");
+  const button = css.match(/\.slideDots button \{[^}]*\}/)?.[0] ?? "";
+  assert.match(button, /height: 4px;/);
+  // Clipping the button's overflow would cut the taller hit area back to the 4px bar.
+  assert.doesNotMatch(button, /overflow:/);
+  assert.match(css, /\.slideDots button::before \{[^}]*inset: -10px 0;/);
+});
+
 test("gallery includes each local image once across ten categories", async () => {
   const { categories, autoplayDirection } = await import("../lib/gallery.ts");
   const images = categories.flatMap(c => c.images.map(([name]) => name + ".webp"));
