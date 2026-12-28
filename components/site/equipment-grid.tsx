@@ -110,11 +110,15 @@ export function EquipmentGrid() {
         ref={dialog}
         className={styles.lightbox}
         aria-label={current?.caption ?? "Equipment photo"}
+        aria-describedby="equipment-photo-keyboard-hint"
         onClose={() => setActive(null)}
         onClick={(event) => event.target === dialog.current && setActive(null)}
         onKeyDown={(event) => {
+          if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) event.preventDefault();
           if (event.key === "ArrowRight") step(1);
           if (event.key === "ArrowLeft") step(-1);
+          if (event.key === "Home") setActive(0);
+          if (event.key === "End") setActive(items.length - 1);
         }}
       >
         {current ? (
@@ -124,6 +128,7 @@ export function EquipmentGrid() {
               <span>
                 {current.caption}
                 <small>{current.category}, photo {(active ?? 0) + 1} of {items.length}</small>
+                <small id="equipment-photo-keyboard-hint">Arrow keys: previous/next · Home/End: first/last · Escape: close</small>
               </span>
               <span className={styles.lightboxControls}>
                 <button type="button" onClick={() => step(-1)} aria-label="Previous photo"><ChevronLeft aria-hidden="true" /></button>
