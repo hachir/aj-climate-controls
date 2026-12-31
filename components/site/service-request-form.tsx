@@ -31,10 +31,20 @@ export function ServiceRequestForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [messageLength, setMessageLength] = useState(0);
   const confirmation = useRef<HTMLDivElement>(null);
+  const nameField = useRef<HTMLInputElement>(null);
   const requestInFlight = useRef(false);
+  // Set when "Send another request" is pressed: that button disappears with the
+  // confirmation, so focus moves to the new form's first field instead of the page.
+  const focusNewForm = useRef(false);
 
   useEffect(() => {
     if (state.kind === "sent") confirmation.current?.focus();
+    if (state.kind === "idle" && focusNewForm.current) {
+      focusNewForm.current = false;
+      // Centered so the sticky header doesn't cover the field.
+      nameField.current?.focus({ preventScroll: true });
+      nameField.current?.scrollIntoView({ block: "center" });
+    }
   }, [state.kind]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -97,7 +107,14 @@ export function ServiceRequestForm() {
           <a className={styles.buttonPrimary} href={mailto(state.request, state.reference)}>
             <Mail aria-hidden="true" /> Email a copy
           </a>
-          <button type="button" className={styles.buttonGhost} onClick={() => setState({ kind: "idle" })}>
+          <button
+            type="button"
+            className={styles.buttonGhost}
+            onClick={() => {
+              focusNewForm.current = true;
+              setState({ kind: "idle" });
+            }}
+          >
             Send another request
           </button>
         </div>
@@ -119,7 +136,7 @@ export function ServiceRequestForm() {
       <div className={styles.formRow}>
         <label htmlFor="request-name">
           <span>Name</span>
-          <input {...field("name")} autoComplete="name" maxLength={requestLimits.name} required />
+          <input {...field("name")} ref={nameField} autoComplete="name" maxLength={requestLimits.name} required />
           {error("name")}
         </label>
         <label htmlFor="request-company">
