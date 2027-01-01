@@ -1081,6 +1081,45 @@
   .footerInner { grid-template-columns: 1fr; }
 }
 
+/* Page not found: same steel backdrop as the hero, with a clear way back. */
+.notFound {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+  min-height: calc(100vh - 73px);
+  padding: clamp(56px, 9vw, 128px) var(--pad-x);
+  background: linear-gradient(180deg, var(--steel-900) 0%, var(--steel-850) 100%);
+}
+.notFoundCode {
+  color: var(--yellow);
+  font-size: 0.875rem;
+  font-stretch: 90%;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.notFound h1 {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 1.3rem + 4.4vw, 4.9rem);
+  font-stretch: 72%;
+  font-weight: 760;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+.notFound > p:not(.notFoundCode) {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+.notFound > p a { color: var(--label); font-weight: 650; white-space: nowrap; }
+.notFoundActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
 /* Product shots have white backgrounds; blend them into the spec-sheet tile. */
 .tile:not([data-photo="true"]) img { mix-blend-mode: multiply; }
 

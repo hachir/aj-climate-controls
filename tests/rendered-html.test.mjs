@@ -59,6 +59,20 @@ test("production Worker renders the homepage and HVAC tools", async () => {
         assert.match(html, /aria-label="Pause slideshow"/, "hero slideshow pause control");
       }
     }
+    // An old or mistyped link gets a branded page with a way back, and still a 404 status
+    // so search engines drop it.
+    for (const route of ["/no-such-page", "/tools/no-such-tool"]) {
+      const missing = await worker.fetch(route, { headers: { accept: "text/html" } });
+      assert.equal(missing.status, 404, `not found status on ${route}`);
+      assert.match(missing.headers.get("content-type") ?? "", /^text\/html\b/i, `not found type on ${route}`);
+      const html = await missing.text();
+      assert.match(html, /<h1[^>]*>Page not found<\/h1>/, `not found heading on ${route}`);
+      assert.match(html, /<meta (?=[^>]*\bname="robots")(?=[^>]*\bcontent="noindex)[^>]*>/, `not found is not indexed on ${route}`);
+      for (const href of ["/", "/#request", "/tools", "tel:+18017462828"]) {
+        assert.match(html, new RegExp(`<main[\\s\\S]*href="${href.replace(/[+/]/g, "\\$&")}"[\\s\\S]*</main>`), `${href} link on ${route}`);
+      }
+      assert.match(html, /Chat for Help/, `global help launcher on ${route}`);
+    }
     const shareImage = await worker.fetch("/og-image.jpg");
     assert.equal(shareImage.status, 200, "share image is served");
     assert.match(shareImage.headers.get("content-type") ?? "", /^image\/jpeg\b/i, "share image type");
