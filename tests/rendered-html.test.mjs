@@ -73,6 +73,34 @@ test("production Worker renders the homepage and HVAC tools", async () => {
       }
       assert.match(html, /Chat for Help/, `global help launcher on ${route}`);
     }
+    // Search engines find the sitemap from robots.txt. The API is not crawled, and the
+    // staff page is not named in this public file.
+    const robots = await worker.fetch("/robots.txt");
+    assert.equal(robots.status, 200, "robots.txt is served");
+    assert.match(robots.headers.get("content-type") ?? "", /^text\/plain\b/i, "robots.txt type");
+    const robotsText = await robots.text();
+    assert.match(robotsText, /^User-Agent: \*$/m, "robots.txt applies to all crawlers");
+    assert.match(robotsText, /^Disallow: \/api\/$/m, "robots.txt keeps crawlers out of the API");
+    assert.match(robotsText, /^Sitemap: https:\/\/aj-climate-controls\.ha1991ha\.workers\.dev\/sitemap\.xml$/m, "robots.txt names the sitemap");
+    assert.doesNotMatch(robotsText, /admin/i, "robots.txt does not advertise the staff page");
+    assert.doesNotMatch(robotsText, /^Disallow: \/$/m, "robots.txt does not block the whole site");
+
+    // The sitemap lists the homepage, the tools page and every tool page, and each one loads.
+    const sitemap = await worker.fetch("/sitemap.xml");
+    assert.equal(sitemap.status, 200, "sitemap.xml is served");
+    assert.match(sitemap.headers.get("content-type") ?? "", /^application\/xml\b/i, "sitemap.xml type");
+    const sitemapUrls = [...(await sitemap.text()).matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+    const site = "https://aj-climate-controls.ha1991ha.workers.dev";
+    assert.deepEqual(sitemapUrls.slice(0, 2), [`${site}/`, `${site}/tools`], "sitemap starts with the homepage and tools page");
+    assert.equal(sitemapUrls.length, 11, "sitemap lists the homepage, tools page and 9 tool pages");
+    assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "sitemap has no duplicates");
+    for (const url of sitemapUrls) {
+      assert.ok(url.startsWith(`${site}/`), `sitemap URL is absolute: ${url}`);
+      assert.doesNotMatch(url, /#|\/admin|\/api\//, `sitemap URL is a public page: ${url}`);
+      const page = await worker.fetch(url.slice(site.length), { headers: { accept: "text/html" } });
+      assert.equal(page.status, 200, `sitemap page loads: ${url}`);
+    }
+
     const shareImage = await worker.fetch("/og-image.jpg");
     assert.equal(shareImage.status, 200, "share image is served");
     assert.match(shareImage.headers.get("content-type") ?? "", /^image\/jpeg\b/i, "share image type");
